@@ -10,8 +10,10 @@
 <!--                                                  -->
 <!-- See the file COPYING for copying conditions.     -->
 <backmatter xmlns:xi="http://www.w3.org/2001/XInclude" xml:id="backmatter">
-  <title>Reference</title>
+  <title>Back Matter</title>
 
+    <xi:include href="./sets.xml" />
+    <xi:include href="./integers.xml" />
     <xi:include href="./gfdl.xml" />
     <xi:include href="./hints.xml" />
     <xi:include href="./notation.xml" />

@@ -1,9 +1,103 @@
-Abstract Algebra: Theory and Applications
-=========================================
+Abstract Algebra: The MATH 4043 Edition
+========================================
 
-by Tom Judson
--------------
+by Tom Judson, adapted for MATH 4043
+-------------------------------------
 
-Source in [PreTeXt](http://mathbook.pugetsound.edu) format for open source [GFDL](https://www.gnu.org/copyleft/fdl.html)-licensed undergraduate textbook covering groups, rings, fields and more.
+This is an edition of Thomas W. Judson's open source [GFDL](https://www.gnu.org/copyleft/fdl.html)-licensed
+textbook [*Abstract Algebra: Theory and Applications*](https://github.com/twjudson/aata),
+adapted for use in MATH 4043. Source is in [PreTeXt](https://pretextbook.org) format.
 
-For copies in various formats, and to learn more, visit the book's website at [abstract.pugetsound.edu](http://abstract.pugetsound.edu).
+A full, in-book account of every change (with reasoning) lives in the book itself:
+the **"About This Edition"** page early in the front matter, and the **Colophon**
+at the very end of the back matter. The summary below is the developer-facing
+version of the same information.
+
+## Summary of changes from the original text
+
+- Removed the chapters Groups, Cyclic Groups, Permutation Groups, Cosets and
+  Lagrange's Theorem, Introduction to Cryptography, Algebraic Coding Theory,
+  Isomorphisms, Normal Subgroups and Factor Groups, Homomorphisms, Matrix
+  Groups and Symmetry, The Structure of Groups, and Lattices and Boolean
+  Algebras.
+- Added a new section, "Results Cited From Later Chapters," reproducing the
+  specific definitions, theorems, propositions, and exercises from the removed
+  chapters that are still cited later in the text, so cross-references stay
+  intact without pulling in the entire original chapters.
+- Reordered the remaining chapters so Group Actions and The Sylow Theorems
+  immediately precede Galois Theory.
+- Renamed the Preliminaries chapter to Mathematical Prerequisites, and moved
+  it and The Integers to the back of the book as appendices.
+- Removed the "Polynomial Codes" section (and its BCH Codes subsection) from
+  Finite Fields, along with every exercise tied to coding theory.
+- Removed all Sage exercises, Sage tutorial sections, and Sage-related
+  introductory material throughout.
+- Replaced the preface with a short piece on the significance of Galois's
+  work and how this text builds toward Galois theory as its capstone.
+- Updated the title page: subtitle changed to "The MATH 4043 edition," and
+  the Sage Exercises and Spanish translation credits were removed.
+- Replaced the brand logo with a portrait of Évariste Galois
+  (`assets/cover/galois_thumbnail.jpg`, public domain, via Wikimedia Commons).
+- Renamed the back matter's umbrella title from "Reference" to "Back Matter"
+  now that it also holds appendix chapters, not just reference material.
+
+These edits were made with the assistance of Claude, Anthropic's AI model,
+working under the direction of the course instructor.
+
+## Setting up the build environment
+
+The build uses [pretext-cli](https://github.com/PreTeXtBook/pretext-cli), pinned to the
+version in `requirements.txt`. Set up an isolated Python virtual environment rather than
+installing globally:
+
+```bash
+python3 -m venv .venv
+.venv/bin/pip install --upgrade pip
+.venv/bin/pip install -r requirements.txt
+```
+
+This creates `.venv/` (already gitignored) with `pretext` installed at the pinned version.
+All commands below assume you run them from the repository root using `.venv/bin/pretext`.
+
+PDF output additionally requires a TeX installation with `xelatex` on the `PATH` (e.g. TeX Live).
+The 2-up printable imposition additionally requires
+[`pdfjam`](https://github.com/rrthomas/pdfjam) (part of most TeX Live installations, or
+installable separately).
+
+## Building the book
+
+```bash
+# HTML ("web") edition, output in output/web/
+.venv/bin/pretext build web
+
+# Standard single-page PDF, output at output/print/aata.pdf
+.venv/bin/pretext build print
+
+# Compact-margin, larger-font PDF meant as input to the printable booklet,
+# output at output/print-compact/aata.pdf
+.venv/bin/pretext build print-compact
+```
+
+`print-compact` uses `publication/publication-printable.ptx`, which is identical to the
+normal publication file except it sets a tighter page geometry (`margin=0.5in`) and a
+larger base font (12pt) via `publication/latex/@font-size` and
+`publication/latex/page/geometry` — this reflows the LaTeX text itself into a wider,
+denser column rather than just visually cropping the normal PDF.
+
+### Nicely printable (2-up, landscape, long-edge-bound) PDF
+
+```bash
+.venv/bin/pretext build print-compact   # if not already built
+scripts/make-printable-pdf.sh
+```
+
+This runs `pdfjam --nup 2x1 --landscape` over `output/print-compact/aata.pdf`, placing two
+consecutive pages side by side per landscape sheet in normal reading order (no booklet/
+signature reordering), skipping the redundant half-title page. Bound along the long edge,
+opening the finished book flat shows a spread of two sheet-sides at once — four original
+pages in one view. Output: `output/print-compact/aata-printable.pdf`.
+
+If you deploy the HTML edition to a Jekyll-based host (e.g. GitHub Pages) rather than using
+`pretext deploy`, make sure a `.nojekyll` file ends up alongside `output/web/index.html` —
+Jekyll silently drops any directory starting with `_`, which is where all of the site's CSS
+and JS live (`output/web/_static/`).

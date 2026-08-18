@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<!-- Publication profile for the compact, 2-up-imposed printable PDF.  -->
+<!-- Identical to publication.ptx except the LaTeX page geometry is    -->
+<!-- tightened, since the goal is to use the page as efficiently as    -->
+<!-- possible before imposing two pages per landscape sheet.           -->
+
+<publication>
+  <source>
+    <directories external="../assets" generated="../generated-assets"/>
+    <version include="production"/>
+  </source>
+
+  <numbering>
+    <blocks level="2"/>
+    <projects level="2"/>
+    <equations level="2"/>
+    <footnotes level="2"/>
+  </numbering>
+
+  <latex print="no" sides="one" font-size="12">
+    <asymptote links="no"/>
+    <page>
+      <geometry>margin=0.5in</geometry>
+    </page>
+  </latex>
+
+  <html>
+    <knowl remark="no" example="no" proof="no"/>
+    <css theme="default-modern"/>
+  </html>
+
+  <prefigure>
+
+  </prefigure>
+</publication>

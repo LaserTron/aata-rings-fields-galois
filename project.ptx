@@ -11,5 +11,6 @@
     <target name="runestone" format="html" source="aata.xml" publication="publisher/runestone.xml"/>
     <target name="print" format="pdf" pdf-method="xelatex" source="aata.xml" publication="publication/publication.ptx"/>
     <target name="print-latex" format="latex" source="aata.xml" publication="publication/publication.ptx"/>
+    <target name="print-compact" format="pdf" pdf-method="xelatex" source="aata.xml" publication="publication/publication-printable.ptx"/>
   </targets>
 </project>

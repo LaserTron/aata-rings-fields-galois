@@ -14,5 +14,67 @@
     This book was authored and produced with
     <url href="https://pretextbook.org" visual="pretextbook.org">PreTeXt</url>.
   </p>
+
+  <p>
+    This edition was adapted from Thomas W. Judson's
+    <em>Abstract Algebra: Theory and Applications</em>
+    for use in MATH 4043. The changes made include the following.
+
+    <ul>
+      <li>
+        <p>
+          The chapters Groups, Cyclic Groups, Permutation Groups, Cosets and
+          Lagrange's Theorem, Introduction to Cryptography, Algebraic Coding
+          Theory, Isomorphisms, Normal Subgroups and Factor Groups,
+          Homomorphisms, Matrix Groups and Symmetry, The Structure of Groups,
+          and Lattices and Boolean Algebras were removed.
+        </p>
+      </li>
+
+      <li>
+        <p>
+          A new section, <q>Results Cited From Later Chapters,</q>
+          was added at the end of the Preliminaries chapter,
+          reproducing the specific definitions, theorems, propositions,
+          and exercises from the removed chapters that are still cited
+          later in the text, so that cross-references remain intact.
+        </p>
+      </li>
+
+      <li>
+        <p>
+          The chapters Group Actions and The Sylow Theorems were moved
+          to immediately precede Galois Theory.
+        </p>
+      </li>
+
+      <li>
+        <p>
+          The Preliminaries chapter was renamed Mathematical Prerequisites,
+          and it and The Integers were moved to the back of the book as appendices.
+        </p>
+      </li>
+
+      <li>
+        <p>
+          All Sage exercises, Sage tutorial sections, and Sage-related
+          introductory material were removed throughout.
+        </p>
+      </li>
+
+      <li>
+        <p>
+          The title page was updated to reflect this edition,
+          and the Sage Exercises and Spanish translation credits were removed.
+        </p>
+      </li>
+    </ul>
+
+    These edits were made with the assistance of Claude, Anthropic's AI
+    model, working under the direction of the course instructor.
+    The original, unabridged text and its PreTeXt source are freely
+    available at
+    <url href="https://github.com/twjudson/aata" visual="github.com/twjudson/aata"/>.
+  </p>
 </colophon>
 

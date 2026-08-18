@@ -3,3 +3,7 @@ script/Makefile.paths
 logs/
 .cache/
 generated-assets/
+output/
+.venv/
+.claude/
+.DS_Store

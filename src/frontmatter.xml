@@ -18,25 +18,6 @@
       <email>aata@judsonbooks.org</email>
     </author>
 
-    <credit>
-      <title>Sage Exercises for Abstract Algebra</title>
-      <author>
-        <personname>Robert A. Beezer</personname>
-        <department>Department of Mathematics and Computer Science</department>
-        <institution>University of Puget Sound</institution>
-        <email>beezer@pugetsound.edu</email>
-      </author>
-    </credit>
-
-    <credit>
-      <title>Traducción al español</title>
-      <author>
-        <personname>Antonio Behn</personname>
-        <department>Departamento de Matemáticas, Facultad de Ciencias</department>
-        <institution>Universidad de Chile</institution>
-        <email>abehn@uchile.cl</email>
-      </author>
-    </credit>
     <!-- Do not change date of the Annual Edition unless RAB  -->
     <!-- is forming a final commit to tag and digitally sign  -->
     <!-- (an annual task).  It can revert to the "today"      -->
@@ -92,124 +73,61 @@
     <colophon-items/>
   </colophon>
 
-
+  <dedication>
+    <title>About This Edition</title>
+    <p>
+      This edition was adapted from Thomas W. Judson's open-source
+      <em>Abstract Algebra: Theory and Applications</em> for use in MATH 4043.
+      Several chapters were removed, the remaining chapters were reordered,
+      all Sage-related material was removed,
+      and a new section reproducing definitions and theorems still cited from
+      the removed chapters was added to the Mathematical Prerequisites appendix.
+      A full summary of the changes appears in the Colophon at the end of this text.
+      The original, unabridged text and its PreTeXt source are freely available at
+      <url href="https://github.com/twjudson/aata" visual="github.com/twjudson/aata"/>.
+    </p>
+  </dedication>
 
   <preface>
     <p>
-      This text is intended for a one or two-semester undergraduate course in abstract algebra.
-      Traditionally,
-      these courses have covered the theoretical aspects of groups, rings,
-      and fields.
-      However, with the development of computing in the last several decades,
-      applications that involve abstract algebra and discrete mathematics have become increasingly important,
-      and many science, engineering,
-      and computer science students are now electing to minor in mathematics.
-      Though theory still occupies a central role in the subject of abstract algebra and no student should go through such a course without a good notion of what a proof is,
-      the importance of applications such as coding theory and cryptography has grown significantly.
+      In 1832, at the age of twenty, Évariste Galois was killed in a duel,
+      having spent the night before writing down the mathematics he had developed over the previous few years.
+      In that work he settled a question that had stood since antiquity:
+      for which polynomial equations can a solution be written down using only the operations of arithmetic and the extraction of roots?
+      Galois answered this by attaching to each polynomial a group,
+      now called its Galois group,
+      and showing that the equation is solvable by radicals exactly when this group has a particular structure.
+      In doing so he did not just settle the question of the quintic;
+      he introduced the idea that the symmetries of a mathematical object,
+      organized as a group,
+      could reveal its deepest properties.
+      That idea, largely unrecognized in his lifetime,
+      became one of the organizing principles of modern mathematics.
     </p>
 
     <p>
-      Until recently most abstract algebra texts included few if any applications.
-      However, one of the major problems in teaching an abstract algebra course is that for many students it is their first encounter with an environment that requires them to do rigorous proofs.
-      Such students often find it hard to see the use of learning to prove theorems and propositions;
-      applied examples help the instructor provide motivation.
+      This text is an introduction to modern algebra built around that idea.
+      We begin with the algebraic structures, groups, rings, and fields,
+      that Galois's insight requires,
+      developing along the way the group actions and Sylow theory needed to understand the structure of groups,
+      and the ring and field theory needed to understand polynomials and their roots.
+      These threads come together in the final chapter,
+      where we develop Galois theory itself and use it to answer the question that motivated Galois:
+      exactly which polynomial equations are solvable by radicals.
+      The goal throughout is to let this destination shape the journey,
+      so that the algebra developed along the way is seen not as a list of definitions to memorize,
+      but as the machinery required to prove one of the most striking theorems in mathematics.
     </p>
 
-    <p>
-      This text contains more material than can possibly be covered in a single semester.
-      Certainly there is adequate material for a two-semester course,
-      and perhaps more;
-      however, for a one-semester course it would be quite easy to omit selected chapters and still have a useful text.
-      The order of presentation of topics is standard:
-      groups, then rings, and finally fields.
-      Emphasis can be placed either on theory or on applications.
-      A typical one-semester course might cover groups and rings while briefly touching on field theory,
-      using Chapters<nbsp/>1 through 6, 9, 10, 11, 13
-      (the first part),
-      16, 17, 18
-      (the first part),
-      20, and 21.
-      Parts of these chapters could be deleted and applications substituted according to the interests of the students and the instructor.
-      A two-semester course emphasizing theory might cover Chapters<nbsp/>1 through 6, 9, 10, 11, 13 through 18, 20, 21, 22
-      (the first part),
-      and 23.
-      On the other hand, if applications are to be emphasized,
-      the course might cover Chapters 1 through 14, and 16 through 22.
-      In an applied course,
-      some of the more theoretical results could be assumed or omitted.
-      A chapter dependency chart appears below. (A broken line indicates a partial dependency.)
-    </p>
-
-    <!-- Replaced figure with tikz figure - TWJ 6/14/2010 -->
-    <image width="100%" xml:id="preface-dependencies">
-      <description>Chapter dependency graph.  Chapter 23 depends on Chapters 13 and 15. Chapter 22 depends on Chapter 21 and Chapter 8.  Chapter 21 depends on Chapter 20.  Chapters 18-20 depend on Chapter 17.  Chapter 17 depends on Chapter 16.  Chapter 15 depends on Chapter 14.  Chapters 12, 13, 14, and 16 depend on Chapter 11. Chapter 11 depends on Chapter 10, which depends on Chapter 9. Chapters 7-9 depend on Chapters 1-6</description>
-      <latex-image>
-          <xi:include href="tikz/preface-dependencies.tex" parse="text"/>
-      </latex-image>
-    </image>
-
-    <p>
-      Though there are no specific prerequisites for a course in abstract algebra,
-      students who have had other higher-level courses in mathematics will generally be more prepared than those who have not,
-      because they will possess a bit more mathematical sophistication.
-      Occasionally, we shall assume some basic linear algebra;
-      that is, we shall take for granted an elementary knowledge of matrices and determinants.
-      This should present no great problem,
-      since most students taking a course in abstract algebra have been introduced to matrices and determinants elsewhere in their career,
-      if they have not already taken a sophomore or junior-level course in linear algebra.
-    </p>
-
-    <p>
-      Exercise sections are the heart of any mathematics text.
-      An exercise set appears at the end of each chapter.
-      The nature of the exercises ranges over several categories;
-      computational, conceptual, and theoretical problems are included.
-      A section presenting hints and solutions to many of the exercises appears at the end of the text.
-      Often in the solutions a proof is only sketched,
-      and it is up to the student to provide the details.
-      The exercises range in difficulty from very easy to very challenging.
-      Many of the more substantial problems require careful thought,
-      so the student should not be discouraged if the solution is not forthcoming after a few minutes of work.
-    </p>
-
-    <p>
-      Ideally, students should read the relavent material before attending class. Reading questions have been added to each chapter before the exercises.   To prepare for class, students should read the chapter before class and then answer the section's reading questions to prepare for the class.
-    </p>
-        <!-- Removed reference to the solutions manual.  TWJ 8/19/2010 -->
-        <!-- A complete solutions manual is available for the instructor's use.  -->
-    <p>
-      There are additional exercises or computer projects at the ends of many of the chapters.
-      The computer projects usually require a knowledge of programming.
-      All of these exercises and projects are more substantial in nature and allow the exploration of new results and theory.
-    </p>
-        <!-- % Added Sage blurb, RAB 2011/07/28 -->
-    <p>
-      Sage (<url href="http://sagemath.org" visual="sagemath.org">sagemath.org</url>) is a free,
-      open source, software system for advanced mathematics,
-      which is ideal for assisting with a study of abstract algebra.
-      Sage can be used either on your own computer,
-      a local server, or on CoCalc
-      (<url href="https://cocalc.com" visual="cocalc.com"><c>cocalc.com</c></url>).
-      Robert Beezer has written a comprehensive introduction to Sage and a selection of relevant exercises that appear at the end of each chapter,
-      including live Sage cells in the web version of the book.
-      All of the Sage code has been subject to automated tests of accuracy,
-      using the most recent version available at this time: SageMath Version 10.6
-      (released 2025-03-31).
-    </p>
-        <!-- check consistency with paragraph above -->
-        <sage type="invisible">
-            <input>sage.version.banner</input>
-            <output>'SageMath version 10.8, Release Date: 2025-12-18'</output>
-        </sage>
     <attribution>
-    <line>Thomas W. Judson</line>
-    <line>Massat, France 2026</line></attribution>
+    <line>This preface was written by Claude, Anthropic's AI model,</line>
+    <line>at the direction of the course instructor.</line></attribution>
   </preface>
 
       <!-- Accepted order: acknowledgements, forewords, prefaces -->
   <acknowledgement>
     <p>
-      I would like to acknowledge the following reviewers for their helpful comments and suggestions.
+      Thomas W. Judson would like to acknowledge the following reviewers for their helpful comments and suggestions.
 
       <ul>
         <li>
@@ -275,16 +193,16 @@
     </p>
 
     <p>
-      I would also like to thank Steve Quigley, Marnie Pommett, Cathie Griffin, Kelle Karshick,
+      Thomas W. Judson would also like to thank Steve Quigley, Marnie Pommett, Cathie Griffin, Kelle Karshick,
       and the rest of the staff at PWS Publishing for their guidance throughout this project.
       It has been a pleasure to work with them.
     </p>
         <!-- Added NSF support statement.  TWJ 8/9/2012 -->
     <p>
-      Robert Beezer encouraged me to make
+      Robert Beezer encouraged Thomas W. Judson to make
       <em>Abstract Algebra: Theory and Applications</em>
       available as an open source textbook,
-      a decision that I have never regretted.
+      a decision that he has never regretted.
       With his assistance, the book has been rewritten in PreTeXt
       (<url href="https://pretextbook.org" visual="pretextbook.org"><c>pretextbook.org</c></url>),
       making it possible to quickly output print, web,
