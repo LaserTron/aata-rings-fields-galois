@@ -248,6 +248,7 @@
             and is closed under the operation;
             associativity is inherited from <m>G</m>.
           </p>
+	  
         </proof>
       </proposition>
 
@@ -587,8 +588,30 @@
       if <m>p</m> does not divide <m>a</m>, then <m>a^{p-1} \equiv 1 \pmod{p}</m>,
       and <m>b^p \equiv b \pmod p</m> for every integer <m>b</m>.
     </p>
+
+    <p>
+      We will next prove some result about abelian groups. That will have non-obvious consequences for fields.
+    </p>
+
+      <proposition xml:id="abelian-product-order-lcm">
+	<statement>
+	  <p> If <m>A</m> is an abelian group and <m>g,h\in G</m> have orders <m>m,n</m> respectively, then <m>(gh)^{\lcm(m,n)}=e</m> 
+	  </p>
+	</statement>
+	<proof>
+	  <p>
+	    Simply observe that in an abelian group we have
+	    <md>(gh)^k = g^kh^k</md>
+	    and the result follows immediately.
+	  </p>
+	</proof>
+      </proposition>
+
+      
   </section>
 
+
+  
   <section xml:id="groups-section-groups-acting-on-sets">
     <title>Groups Acting on Sets</title>
     <p>
