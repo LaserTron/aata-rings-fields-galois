@@ -11,8 +11,7 @@ set -euo pipefail
 
 cd "$(dirname "$0")/.."
 
-rm -rf output/web
-.venv/bin/pretext build web
+scripts/build-web.sh
 
 # Guard against macOS AppleDouble/Finder junk making it into the zip,
 # in case any ever sneaks into output/web (e.g. from a downloaded

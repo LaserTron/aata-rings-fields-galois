@@ -78,10 +78,12 @@
     <p>
       This edition was adapted from Thomas W. Judson's open-source
       <em>Abstract Algebra: Theory and Applications</em> for use in MATH 4043.
-      Several chapters were removed, the remaining chapters were reordered,
-      all Sage-related material was removed,
-      and a new section reproducing definitions and theorems still cited from
-      the removed chapters was added to the Mathematical Prerequisites appendix.
+      Several chapters were removed, two new chapters (Groups and The
+      Simplicity of <m>A_n</m>) were written to carry forward just the
+      results this edition still depends on, the remaining chapters were
+      reordered, all Sage-related material was removed,
+      and a short section reproducing what few citations did not fit
+      naturally elsewhere was added to the Mathematical Prerequisites appendix.
       A full summary of the changes appears in the Colophon at the end of this text.
       The original, unabridged text and its PreTeXt source are freely available at
       <url href="https://github.com/twjudson/aata" visual="github.com/twjudson/aata"/>.

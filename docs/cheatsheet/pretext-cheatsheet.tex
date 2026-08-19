@@ -1,0 +1,355 @@
+\documentclass[10pt]{extarticle}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{multicol}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{parskip}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{hyperref}
+
+\lstdefinelanguage{ptx}{
+  morekeywords={},
+  sensitive=true,
+  morecomment=[l]{<!--},
+}
+\lstset{
+  basicstyle=\ttfamily\small,
+  columns=fullflexible,
+  keepspaces=true,
+  breaklines=true,
+  xleftmargin=0pt,
+  xrightmargin=0pt,
+  aboveskip=3pt,
+  belowskip=5pt,
+  showstringspaces=false,
+}
+
+\titlespacing*{\section}{0pt}{8pt}{8pt}
+\titlespacing*{\subsection}{0pt}{6pt}{6pt}
+\titleformat{\section}{\normalfont\bfseries\large}{}{0pt}{}[\vspace{6pt}]
+\titleformat{\subsection}{\normalfont\bfseries}{}{0pt}{}[\vspace{4pt}]
+
+\setlength{\columnsep}{14pt}
+\pagestyle{empty}
+
+\newcommand{\ptxcode}[1]{\lstinputlisting[language=ptx]{#1}}
+
+\title{\vspace{-1.5em}PreTeXt XML Cheat Sheet\vspace{-0.5em}}
+\author{}
+\date{}
+
+\begin{document}
+\begin{center}
+{\Large\bfseries PreTeXt XML Cheat Sheet}\\[2pt]
+{\small\itshape Quick reference, based on patterns used in this book (AATA, MATH 4043 edition)}
+\end{center}
+\vspace{2pt}
+
+\begin{multicols}{2}
+
+\section*{Document Skeleton}
+\begin{lstlisting}[language=ptx]
+<chapter xml:id="mychap">
+  <title>Chapter Title</title>
+  <introduction>
+    <p>Opening remarks...</p>
+  </introduction>
+
+  <section xml:id="mychap-section-foo">
+    <title>Section Title</title>
+    <p>...</p>
+
+    <subsection xml:id="mychap-subsection-bar">
+      <title>Subsection Title</title>
+      <p>...</p>
+    </subsection>
+  </section>
+</chapter>
+\end{lstlisting}
+\textbf{Rule:} a \texttt{section} with subsections needs all
+loose top-level content wrapped in \texttt{<introduction>}
+(and/or \texttt{<conclusion>}) before the first
+\texttt{<subsection>}.
+
+\textbf{IDs:} every structural/theorem/figure element should
+carry a unique \texttt{xml:id}, conventionally prefixed by the
+chapter (\texttt{mychap-theorem-foo}, \texttt{mychap-example-bar}),
+so it can be the target of an \texttt{<xref>} and so PreTeXt can
+build a stable permalink/URL for it.
+
+\section*{Paragraphs \& Inline Text}
+\begin{lstlisting}[language=ptx]
+<p>
+  A <term>term</term> (bold italic, first use of jargon).
+  <em>Emphasis.</em>  <alert>Alert/warning text.</alert>
+  Foreign phrase: <foreign>a priori</foreign>.
+  A footnote.<fn>Footnote text here.</fn>
+  A quotation: <q>quoted text</q>.
+  A blockquote:
+  <blockquote>
+    <p>Longer quoted passage.</p>
+    <attribution>Author Name</attribution>
+  </blockquote>
+</p>
+\end{lstlisting}
+
+\section*{Math}
+\begin{lstlisting}[language=ptx]
+Inline: <m>x^2 + y^2 = z^2</m>
+
+Single displayed equation:
+<md>
+  x = \frac{-b \pm \sqrt{b^2-4ac}}{2a}
+</md>
+
+Multi-line aligned (each mrow is one
+line; & marks the alignment point,
+must be escaped as &amp; in the file):
+<md>
+  <mrow>a + b &amp; = c</mrow>
+  <mrow>a     &amp; = c - b</mrow>
+</md>
+\end{lstlisting}
+\textbf{Escaping:} inside XML, \texttt{\&} must always be written
+\texttt{\&amp;} --- this trips people up constantly inside
+\texttt{<mrow>} alignment and \LaTeX{} array/tabular code.
+
+\section*{Theorem-like Environments}
+\begin{lstlisting}[language=ptx]
+<theorem xml:id="mychap-theorem-foo">
+  <title>Optional Name</title>
+  <statement>
+    <p>Statement of the theorem.</p>
+  </statement>
+  <proof>
+    <p>Proof text...</p>
+  </proof>
+</theorem>
+\end{lstlisting}
+Other tags with the identical
+statement/proof shape:
+\texttt{proposition}, \texttt{lemma}, \texttt{corollary},
+\texttt{definition} (no proof), \texttt{example} (no
+statement/proof wrapper --- see below), \texttt{remark},
+\texttt{note}, \texttt{observation}, \texttt{axiom},
+\texttt{conjecture}.
+
+\begin{lstlisting}[language=ptx]
+<example xml:id="mychap-example-foo">
+  <p>
+    Example text and computation go
+    directly inside, no <c>statement</c>
+    wrapper needed.
+  </p>
+</example>
+\end{lstlisting}
+
+Numbered, multi-part statement:
+\begin{lstlisting}[language=ptx]
+<statement>
+  <p>Let ... . Then:
+    <ol>
+      <li><p>First claim.</p></li>
+      <li><p>Second claim.</p></li>
+    </ol>
+  </p>
+</statement>
+\end{lstlisting}
+
+\section*{Lists}
+\begin{lstlisting}[language=ptx]
+<ul>
+  <li><p>Bulleted item.</p></li>
+  <li><p>Another item.</p></li>
+</ul>
+
+<ol cols="2">
+  <li><p>Numbered item (a).</p></li>
+  <li><p>Numbered item (b).</p></li>
+</ol>
+
+<dl>
+  <li>
+    <title>Term</title>
+    <p>Definition of the term.</p>
+  </li>
+</dl>
+\end{lstlisting}
+\texttt{cols="N"} lays list items out in
+\texttt{N} columns (handy for short
+multi-part exercises).
+
+\section*{Cross-References}
+\begin{lstlisting}[language=ptx]
+See <xref ref="mychap-theorem-foo"/>.
+
+Custom link text:
+<xref ref="mychap-theorem-foo" text="custom"/>
+
+Range of items:
+<xref first="ex-a" last="ex-e">Examples</xref>
+\end{lstlisting}
+\texttt{ref} must exactly match some
+element's \texttt{xml:id} \emph{anywhere
+in the whole book} (ids are global, not
+per-file) --- this is how theorem/example/
+figure numbers become live, clickable
+links in both HTML and PDF.
+
+\section*{Figures \& Images}
+\begin{lstlisting}[language=ptx]
+<figure xml:id="mychap-figure-foo">
+  <caption>What this shows</caption>
+  <image width="50%" xml:id="mychap-foo">
+    <description>
+      Accessible text description of the
+      image, read by screen readers ---
+      required, not optional.
+    </description>
+    <latex-image>
+      <xi:include href="tikz/mychap-foo.tex"
+                   parse="text"/>
+    </latex-image>
+  </image>
+</figure>
+\end{lstlisting}
+\texttt{width} is a percentage of the
+text width; omitting it lets the image
+render at its native \TeX{} size, which
+can overflow the page for a large
+\texttt{tikzpicture}.
+
+Two images side by side:
+\begin{lstlisting}[language=ptx]
+<figure xml:id="mychap-figure-bar">
+  <caption>...</caption>
+  <sidebyside width="40%" margins="auto"
+              valign="middle">
+    <image xml:id="mychap-a">...</image>
+    <image xml:id="mychap-b">...</image>
+  </sidebyside>
+</figure>
+\end{lstlisting}
+
+\section*{Notation \& Index}
+\begin{lstlisting}[language=ptx]
+<notation>
+  <usage><m>G_x</m></usage>
+  <description>
+    isotropy subgroup of x
+  </description>
+</notation>
+
+<idx><h>Group</h><h>abelian</h></idx>
+\end{lstlisting}
+\texttt{notation} feeds the book's List
+of Symbols; \texttt{idx} feeds the Index
+(nested \texttt{<h>} entries = subentry).
+
+\section*{Exercises}
+\begin{lstlisting}[language=ptx]
+<exercises xml:id="mychap-exercises"
+           filenamebase="mychap">
+  <title>Exercises</title>
+
+  <exercise number="1"
+            xml:id="mychap-exercise-foo">
+    <statement>
+      <p>Prove that...</p>
+    </statement>
+    <hint>
+      <p>Try induction on n.</p>
+    </hint>
+    <answer>
+      <p>Short final answer.</p>
+    </answer>
+    <solution>
+      <p>Full worked solution.</p>
+    </solution>
+  </exercise>
+</exercises>
+\end{lstlisting}
+\texttt{number} is a manual override
+(this book keeps it in sync with
+position); omit \texttt{hint}/
+\texttt{answer}/\texttt{solution} freely
+--- all optional, shown as separate
+reveal/knowl boxes.
+
+\section*{Tables}
+\begin{lstlisting}[language=ptx]
+<table xml:id="mychap-table-foo">
+  <title>Caption text</title>
+  <tabular>
+    <row header="yes">
+      <cell>x</cell><cell>f(x)</cell>
+    </row>
+    <row>
+      <cell>1</cell><cell>2</cell>
+    </row>
+  </tabular>
+</table>
+\end{lstlisting}
+
+\section*{Groups, Actions, Fields (algebra idioms)}
+\begin{lstlisting}[language=ptx]
+Definition list style seen throughout
+this book -- define, then example:
+
+<p>
+  A <term>group</term> is a set
+  <m>G</m> with...
+</p>
+
+<example xml:id="mychap-example-z">
+  <p>
+    The integers <m>\mathbb{Z}</m>
+    form a group under addition.
+  </p>
+</example>
+\end{lstlisting}
+Common macros already defined in this
+project's math preamble: \texttt{\textbackslash gf}
+(Galois field), \texttt{\textbackslash identity},
+\texttt{\textbackslash chr} (characteristic),
+\texttt{\textbackslash notdivide}. Reuse them
+instead of hand-rolling equivalents.
+
+\section*{Common Gotchas}
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt,topsep=2pt]
+\item \texttt{\&} $\to$ \texttt{\&amp;} everywhere, including
+  inside \texttt{<md>}/\texttt{<mrow>} \LaTeX{} alignment.
+\item \texttt{<} and \texttt{>} inside prose $\to$
+  \texttt{\&lt;} / \texttt{\&gt;} (math mode \texttt{<m>...</m>}
+  is fine as-is; it's XML-escaped automatically by convention
+  in this book's source, but literal \texttt{<}/\texttt{>} in
+  plain prose text must still be escaped).
+\item Every \texttt{xml:id} must be unique \emph{book-wide},
+  not just file-wide.
+\item A \texttt{<section>} containing \texttt{<subsection>}s
+  can't have bare \texttt{<p>}s outside an
+  \texttt{<introduction>} -- schema error.
+\item New chapter files need an \texttt{<xi:include>} added to
+  \texttt{src/aata.xml} to actually appear in the book.
+\item Rebuild with \texttt{rm -rf output/web \&\& pretext build web}
+  after structural changes (renames, deletions) --- incremental
+  builds don't clean up orphaned old pages.
+\end{itemize}
+
+\section*{Build Commands}
+\begin{lstlisting}[language=bash]
+.venv/bin/pretext build web
+.venv/bin/pretext build print
+.venv/bin/pretext build print-compact
+scripts/build-printable-pdf.sh
+scripts/build-web-zip.sh
+\end{lstlisting}
+
+\vspace{4pt}
+\hrule
+\vspace{2pt}
+{\scriptsize Reference: \url{https://pretextbook.org/documentation.html}}
+
+\end{multicols}
+\end{document}

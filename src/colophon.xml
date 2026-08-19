@@ -33,18 +33,49 @@
 
       <li>
         <p>
-          A new section, <q>Results Cited From Later Chapters,</q>
-          was added at the end of the Preliminaries chapter,
-          reproducing the specific definitions, theorems, propositions,
-          and exercises from the removed chapters that are still cited
-          later in the text, so that cross-references remain intact.
+          Two new chapters, Groups and The Simplicity of <m>A_n</m>, were
+          written to reintroduce, in a much shorter form, the specific
+          definitions, theorems, and proofs from the removed chapters that
+          this edition's remaining content actually depends on &#8212;
+          without restoring those chapters in full.
         </p>
       </li>
 
       <li>
         <p>
-          The chapters Group Actions and The Sylow Theorems were moved
-          to immediately precede Galois Theory.
+          A <q>Results Cited From Later Chapters</q> section was added to
+          the Mathematical Prerequisites appendix for citations that did not
+          fit naturally into the two new chapters or elsewhere. As those
+          chapters absorbed most of what it originally held, only one entry
+          now remains: the Fundamental Theorem of Finite Abelian Groups.
+        </p>
+      </li>
+
+      <li>
+        <p>
+          The original Sylow Theorems chapter was merged into Group Actions,
+          replacing its Burnside's Counting Theorem section. That chapter's
+          Groups Acting on Sets section was later moved into the new Groups
+          chapter, and what remained (The Class Equation and The Sylow
+          Theorems) was renamed The Sylow Theorems.
+        </p>
+      </li>
+
+      <li>
+        <p>
+          The Applications section of Galois Theory (Solvability by Radicals,
+          Insolvability of the Quintic, and the Fundamental Theorem of
+          Algebra) was split out into its own chapter, Applications of
+          Galois Theory.
+        </p>
+      </li>
+
+      <li>
+        <p>
+          The book's chapter order is now Rings, Polynomial Rings, Integral
+          Domains, Vector Spaces, Extension Fields, Finite Fields, Groups,
+          Galois Theory, The Simplicity of <m>A_n</m>, The Sylow Theorems,
+          and Applications of Galois Theory.
         </p>
       </li>
 
@@ -57,6 +88,14 @@
 
       <li>
         <p>
+          The <q>Polynomial Codes</q> section (and its BCH Codes subsection)
+          was removed from Finite Fields, along with every exercise tied to
+          coding theory.
+        </p>
+      </li>
+
+      <li>
+        <p>
           All Sage exercises, Sage tutorial sections, and Sage-related
           introductory material were removed throughout.
         </p>
@@ -64,8 +103,38 @@
 
       <li>
         <p>
+          Reading Questions and Programming Exercises were removed from
+          every chapter, to lighten the text.
+        </p>
+      </li>
+
+      <li>
+        <p>
+          The preface was replaced with a short piece on the significance of
+          Galois's work and how this text builds toward Galois theory as its
+          capstone.
+        </p>
+      </li>
+
+      <li>
+        <p>
           The title page was updated to reflect this edition,
           and the Sage Exercises and Spanish translation credits were removed.
+        </p>
+      </li>
+
+      <li>
+        <p>
+          The brand logo was replaced with a portrait of Évariste Galois,
+          in the public domain via Wikimedia Commons.
+        </p>
+      </li>
+
+      <li>
+        <p>
+          The back matter's umbrella title was renamed from <q>Reference</q>
+          to <q>Back Matter,</q> now that it also holds appendix chapters,
+          not just reference material.
         </p>
       </li>
     </ul>

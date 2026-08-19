@@ -20,18 +20,40 @@ version of the same information.
   Isomorphisms, Normal Subgroups and Factor Groups, Homomorphisms, Matrix
   Groups and Symmetry, The Structure of Groups, and Lattices and Boolean
   Algebras.
-- Added a new section, "Results Cited From Later Chapters," reproducing the
-  specific definitions, theorems, propositions, and exercises from the removed
-  chapters that are still cited later in the text, so cross-references stay
-  intact without pulling in the entire original chapters.
-- Reordered the remaining chapters so Group Actions and The Sylow Theorems
-  immediately precede Galois Theory.
+- Wrote two new chapters, Groups and The Simplicity of A_n, that reintroduce,
+  in a much shorter form, the specific definitions, theorems, and proofs from
+  the removed chapters that this edition's remaining content actually depends
+  on, without restoring those chapters in full. Groups covers group axioms,
+  basic examples, permutation and dihedral groups, subgroups, cosets and
+  Lagrange's Theorem, homomorphisms/normal subgroups/quotients and the First
+  Isomorphism Theorem, Fermat's Little Theorem for finite fields, and Groups
+  Acting on Sets (moved here from Group Actions, see below). The Simplicity
+  of A_n covers cycle decomposition, transpositions and the alternating
+  group, and the full proof that A_n is simple for n >= 5.
+- Added a "Results Cited From Later Chapters" section to the Mathematical
+  Prerequisites appendix for citations that didn't fit naturally into the two
+  new chapters or elsewhere; as those chapters absorbed most of what it
+  originally held, only one entry now remains: the Fundamental Theorem of
+  Finite Abelian Groups.
+- Merged the original Sylow Theorems chapter into Group Actions, replacing
+  its Burnside's Counting Theorem section. Group Actions' own Groups Acting
+  on Sets section was later moved into the new Groups chapter, and what
+  remained (The Class Equation and The Sylow Theorems) was renamed The Sylow
+  Theorems.
+- Split the Applications section of Galois Theory (Solvability by Radicals,
+  Insolvability of the Quintic, and the Fundamental Theorem of Algebra) out
+  into its own chapter, Applications of Galois Theory.
+- The book's chapter order is now Rings, Polynomial Rings, Integral Domains,
+  Vector Spaces, Extension Fields, Finite Fields, Groups, Galois Theory, The
+  Simplicity of A_n, The Sylow Theorems, and Applications of Galois Theory.
 - Renamed the Preliminaries chapter to Mathematical Prerequisites, and moved
   it and The Integers to the back of the book as appendices.
 - Removed the "Polynomial Codes" section (and its BCH Codes subsection) from
   Finite Fields, along with every exercise tied to coding theory.
 - Removed all Sage exercises, Sage tutorial sections, and Sage-related
   introductory material throughout.
+- Removed Reading Questions and Programming Exercises from every chapter, to
+  lighten the text.
 - Replaced the preface with a short piece on the significance of Galois's
   work and how this text builds toward Galois theory as its capstone.
 - Updated the title page: subtitle changed to "The MATH 4043 edition," and
@@ -77,6 +99,10 @@ installable separately).
 # HTML ("web") edition, output in output/web/
 .venv/bin/pretext build web
 
+# Or, for a full clean rebuild (removes output/web first, so renamed/
+# removed content can't leave orphaned pages behind):
+scripts/build-web.sh
+
 # Standard single-page PDF, output at output/print/aata.pdf
 .venv/bin/pretext build print
 
@@ -118,11 +144,10 @@ of two sheet-sides at once — four original pages in one view. Output:
 scripts/build-web-zip.sh
 ```
 
-Rebuilds `output/web` from a clean slate (pretext's build is incremental and never deletes
-stale output for removed source content, so a full rebuild is the only way to guarantee no
-orphaned pages), strips any macOS `.DS_Store`/`._*` junk, adds an empty `.nojekyll` file,
-and zips the result to `aata-web.zip` at the repository root. Upload that zip via a cPanel
-File Manager (or similar) and extract it in place.
+Runs `scripts/build-web.sh` for a clean rebuild of `output/web`, strips any macOS
+`.DS_Store`/`._*` junk, adds an empty `.nojekyll` file, and zips the result to
+`aata-web.zip` at the repository root. Upload that zip via a cPanel File Manager (or
+similar) and extract it in place.
 
 The `.nojekyll` file is only needed if this same zip is ever deployed to a Jekyll-based host
 (e.g. GitHub Pages instead of `pretext deploy`) — harmless for cPanel, but Jekyll silently
