@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <!-- This file is part of the book                    -->
 <!--                                                  -->
 <!-- Abstract Algebra: Theory and Applications        -->
@@ -593,22 +593,126 @@
       We will next prove some result about abelian groups. That will have non-obvious consequences for fields.
     </p>
 
+    <p>
+      The <term>exponent</term>, <m>e(G)</m> of a group is the smallest integer such that for all <m>g\in G</m> we have <m>g^{e(G)}=e</m>.
+    </p>
       <proposition xml:id="abelian-product-order-lcm">
 	<statement>
-	  <p> If <m>A</m> is an abelian group and <m>g,h\in G</m> have orders <m>m,n</m> respectively, then <m>(gh)^{\lcm(m,n)}=e</m> 
+	  <p> If <m>A</m> is an abelian group then there exists <m>g\in G</m> such that <m>|g| = e(G)</m>.
 	  </p>
 	</statement>
 	<proof>
 	  <p>
-	    Simply observe that in an abelian group we have
-	    <md>(gh)^k = g^kh^k</md>
-	    and the result follows immediately.
+	    First note that if a positive integer <m>k</m> divides <m>|g|</m> so that <m>|g| = kr</m> then <m>|g^k|=r</m>. Indeed, since <m>(g^k)^r=e</m> we must have that the order of <m>g^k</m> divides <m>r</m>. Now if <m>|g^k|=r'\lt k</m> then <m>g^{kr'}=e</m>, which contradicts the definition of order since <m>|g| = kr > kr'</m>.
 	  </p>
+	  <p>In particular this enables us to construct for <m>g</m> an element of any order dividing <m>|g|</m>.</p>
+	  <p> Suppose now that <m>|g|,|h|</m> are relatively prime. Say their orders are <m>n,m</m> respectively. On the one hand <m>|gh|=q</m> must divide <m>nm</m>. Now note that <md>
+	    1= (gh)^q = g^q=h^q \Rightarrow g^q = h^{-q}.
+	    </md> which means that
+	    <md>
+	      g^{qm} = (g^q)^m=(h^{-q})^m=(h^m)^{-q}
+	    </md>
+	  So <m>n</m>, the order of <m>g</m>, must divide <m>qm</m> and since <m>\gcd(m,n)=1</m> we must have that <m>n</m> divides <m>q</m>. A symmetric argument tells us that <m>m</m> also divides <m>q</m>, so alltogether we must have <m>q=nm</m>.</p>
+
+	  <p>We finally construct the element that realized the order. Consider the set of all orders of elements of <m>A</m>. For every prime divisor <m>p</m> of some order let <m>p^r</m> be the maximal <m>p</m>-power that divides the order of some element. By taking powers of elements we can ensure that for every such maximal prime power there is an elent of <m>A</m> that has that prime power order. Let <m>g_1,\ldots,g_n</m> me a complete list of such elements. Since these elements all have relatively prime orders we must have that for <md>g=g_1\cdots g_n</md> that <md>|g| = |g_1|\cdots |g_n| = p_1^{r_1}\cdots p_n^{r_n} =N.</md></p>
+	  <p>By construction, the order of every element of <m>A</m> divides <m>N</m>, and since we have an explicit element <m>g</m> with order <m>N</m> we have that the exponent <m>e(G)=N</m> and the result follows.</p>
 	</proof>
       </proposition>
 
+      <p>
+	This strange seeming result has the following immediate corollary.
+      </p>
+      <corollary xml:id="abelian-cyclic-exponent">
+	<statement>
+	  <p> An abelian group <m>A</m> is cyclic if and only if <m>e(A)=|A|</m>. 
+	  </p>
+	</statement>
+      </corollary>
       
-  </section>
+      <p>
+	We can use this to prove the follwoing result
+      </p>
+          <p>
+      With each field <m>F</m> we have a multiplicative group of nonzero elements of <m>F</m> which we will denote by <m>F^*</m>.
+
+      <notation>
+        <usage><m>F^*</m></usage>
+        <description>multiplicative group of a field <m>F</m></description>
+      </notation>
+
+      The multiplicative group of any finite field is cyclic.
+      This result follows from the more general result that we will prove in the next theorem.
+    </p>
+
+    <theorem xml:id="finite-theorem-mult-group-finite-field">
+      <statement>
+        <p>
+          If <m>G</m> is a finite subgroup of <m>F^\ast</m>,
+          the multiplicative group of nonzero elements of a field <m>F</m>,
+          then <m>G</m> is cyclic.
+        </p>
+      </statement>
+
+      <proof>
+        <p>
+          Let <m>G</m> be a finite subgroup of <m>F^\ast</m> of order <m>n</m> and suppose towards a contradiction that <m>G</m> was not cyclic. By <xref ref="abelian-cyclic-exponent"/> and <xref ref="abelian-product-order-lcm"/>, the exponent of <m>e(G)=k</m> must be strictly less the order <m>|G|=n</m>.
+	</p>
+	<p>
+	  Since <m>G</m> is a multiplicative supgroup of a field <m>F</m> the exponent gives rise to the polynomial equation <m>x^k-1</m> and we have that every element of <m>G\subset F</m> is a root of this polynimial, i.e. this polynomial has at least <m>|G|=n>k</m>. This leads to a contridadiction since <m>x^k-1</m> can have at most <m>k</m> roots.
+
+	  It follows that <m>G</m> must be cyclic.
+	</p>
+      </proof>
+    </theorem>
+        <!-- New proof by NWMT 2026/08 -->
+    <corollary xml:id="finite-corollary-cyclic-group-finite-field">
+      <statement>
+        <p>
+          The multiplicative group of all nonzero elements of a finite field is cyclic.
+        </p>
+      </statement>
+    </corollary>
+
+    <corollary xml:id="finite-corollary-finite-extension-finite-field">
+      <statement>
+        <p>
+          Every finite extension <m>E</m> of a finite field <m>F</m> is a simple extension of <m>F</m>.
+        </p>
+      </statement>
+
+      <proof>
+        <p>
+          Let <m>\alpha</m> be a generator for the cyclic group
+          <m>E^{\ast}</m> of nonzero elements of <m>E</m>.
+          Then <m>E = F( \alpha )</m>.
+        </p>
+      </proof>
+    </corollary>
+
+    <example xml:id="finite-example-gf-2-4">
+      <p>
+        The finite field <m>\gf(2^4)</m> is isomorphic to the field <m>{\mathbb Z}_2[x]/ \langle 1 + x + x^4 \rangle</m>.
+        Therefore, the elements of  <m>\gf(2^4)</m> can be taken to be
+        <md>
+          \{ a_0 + a_1 \alpha + a_2 \alpha^2 + a_3 \alpha^3 : a_i \in {\mathbb Z}_2 \text{ and } 1 + \alpha + \alpha^4 = 0 \}
+        </md>.
+        Remembering that <m>1 + \alpha +\alpha^4 = 0</m>,
+        we add and multiply elements of
+        <m>\gf(2^4)</m> exactly as we add and multiply polynomials.
+        The multiplicative group of <m>\gf(2^4)</m> is isomorphic to
+        <m>{\mathbb  Z}_{15}</m> with generator <m>\alpha</m>:
+        <md>
+          <mrow>&amp; \alpha^1 = \alpha &amp; &amp; \alpha^6 = \alpha^2 + \alpha^3 &amp; &amp; \alpha^{11} = \alpha + \alpha^2 + \alpha^3 &amp;</mrow>
+          <mrow>&amp; \alpha^2 = \alpha^2 &amp; &amp; \alpha^7 = 1 + \alpha + \alpha^3 &amp; &amp; \alpha^{12} = 1 + \alpha + \alpha^2 + \alpha^3 &amp;</mrow>
+          <mrow>&amp; \alpha^3 = \alpha^3 &amp; &amp; \alpha^8 = 1 + \alpha^2 &amp; &amp; \alpha^{13} = 1 + \alpha^2 + \alpha^3 &amp;</mrow>
+          <mrow>&amp; \alpha^4 = 1 + \alpha &amp; &amp; \alpha^9 = \alpha + \alpha^3 &amp; &amp; \alpha^{14} = 1 + \alpha^3 &amp;</mrow>
+          <mrow>&amp;\alpha^5 = \alpha + \alpha^2 &amp; &amp; \alpha^{10} = 1 + \alpha + \alpha^2 &amp; &amp; \alpha^{15} = 1. &amp;</mrow>
+        </md>
+      </p>
+    </example>
+
+
+    </section>
 
 
   
