@@ -43,13 +43,32 @@
 
       <li>
         <p>
+          Nicholas Touikan revised several proofs by hand to remove
+          dependencies that the new chapter order had made circular. In
+          the Groups chapter, he added a proof that a finite abelian
+          group has an element whose order equals the group's exponent,
+          and used it to give a self-contained proof that the
+          multiplicative group of a finite field is cyclic, no longer
+          relying on the Fundamental Theorem of Finite Abelian Groups;
+          he moved that theorem, its corollaries, and the <m>\gf(2^4)</m>
+          example from Finite Fields into the Groups chapter to go with
+          it. In the Rings chapter, he rewrote the proof of the First
+          Isomorphism Theorem for rings to be self-contained rather than
+          invoking the (later) group-theoretic First Isomorphism
+          Theorem, and trimmed several remaining references there to
+          group theory.
+        </p>
+      </li>
+
+      <li>
+        <p>
           A <q>Results Cited From Later Chapters</q> section was
           temporarily added to the Mathematical Prerequisites appendix to
           hold citations that did not yet fit naturally into the two new
           chapters or elsewhere. As those chapters absorbed everything it
-          held, including a self-contained replacement for its last
-          entry, the Fundamental Theorem of Finite Abelian Groups, the
-          section was removed entirely.
+          held, including the self-contained replacement above for its
+          last entry, the Fundamental Theorem of Finite Abelian Groups,
+          the section was removed entirely.
         </p>
       </li>
 
@@ -142,7 +161,7 @@
     </ul>
 
     These edits were made with the assistance of Claude, Anthropic's AI
-    model, working under the direction of the course instructor.
+    model, working under the direction of Nicholas Touikan.
     The original, unabridged text and its PreTeXt source are freely
     available at
     <url href="https://github.com/twjudson/aata" visual="github.com/twjudson/aata"/>.

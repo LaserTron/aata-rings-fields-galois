@@ -77,7 +77,11 @@
     <title>About This Edition</title>
     <p>
       This edition was adapted from Thomas W. Judson's open-source
-      <em>Abstract Algebra: Theory and Applications</em> for use in MATH 4043.
+      <em>Abstract Algebra: Theory and Applications</em> for use in MATH 4043
+      by Nicholas Touikan, working together with Claude, Anthropic's AI
+      model, which carried out most of the restructuring, drafting, and
+      editing under his direction; Nicholas Touikan also revised several
+      proofs by hand where the reordering of chapters required it.
       Several chapters were removed, two new chapters (Groups and The
       Simplicity of <m>A_n</m>) were written to carry forward just the
       results this edition still depends on, the remaining chapters were
