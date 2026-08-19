@@ -818,56 +818,6 @@
     </subsection>
 
   </section>
-
-  <reading-questions>
-
-    <exercise label="rq-actions-informal">
-      <statement>
-        <p>
-          Give an informal description of a group action.
-        </p>
-      </statement>
-      <response/>
-    </exercise>
-
-    <exercise label="rq-actions-class-equation">
-      <statement>
-        <p>
-          Describe the class equation.
-        </p>
-      </statement>
-      <response/>
-    </exercise>
-
-    <exercise label="rq-actions-order-49">
-      <statement>
-        <p>
-          What are the groups of order <m>49</m>?
-        </p>
-      </statement>
-      <response/>
-    </exercise>
-
-    <exercise label="rq-actions-switching">
-      <statement>
-        <p>
-          How many switching functions are there with five inputs? (Give both a simple expression and the total number as a single integer.)
-        </p>
-      </statement>
-      <response/>
-    </exercise>
-
-    <exercise label="rq-actions-burnside">
-      <statement>
-        <p>
-          The <q>Historical Note</q> mentions the proof of Burnside's Conjecture.
-          How long was the proof?
-        </p>
-      </statement>
-      <response/>
-    </exercise>
-
-  </reading-questions>
     <!-- Exercises with Solutions  -->
     <!-- File: actions.xml  -->
     <!-- Title: Group Actions -->
@@ -1490,19 +1440,6 @@
     </exercise>
 
     <!--Todo Complete this solution.-->
-  </exercises>
-
-  <exercises xml:id="actions-exercises-programming">
-    <title>Programming Exercise</title>
-    <exercise xml:id="actions-programming-exercise-conjugacy-classes-Sn">
-      <statement>
-        <p>
-          Write a program to compute the number of conjugacy classes in <m>S_n</m>.
-          What is the largest <m>n</m> for which your program will work?
-        </p>
-      </statement>
-    </exercise>
-
   </exercises>
 
   <references xml:id="actions-references">

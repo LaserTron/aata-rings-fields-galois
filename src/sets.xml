@@ -1413,57 +1413,6 @@
     </subsection>
 
   </section>
-
-  <reading-questions>
-
-    <exercise label="rq-sets-relations-maps">
-      <statement>
-        <p>
-          What do relations and mappings have in common?
-        </p>
-      </statement>
-      <response/>
-    </exercise>
-
-    <exercise label="rq-sets-relations-maps-difference">
-      <statement>
-        <p>
-          What makes relations and mappings different?
-        </p>
-      </statement>
-      <response/>
-    </exercise>
-
-    <exercise label="rq-sets-equiv-relation">
-      <statement>
-        <p>
-          State carefully the three defining properties of an equivalence relation.
-          In other words, do not just <em>name</em>
-          the properties, give their definitions.
-        </p>
-      </statement>
-      <response/>
-    </exercise>
-
-    <exercise label="rq-sets-partitions">
-      <statement>
-        <p>
-          What is the big deal about equivalence relations? (Hint: Partitions.)
-        </p>
-      </statement>
-      <response/>
-    </exercise>
-
-    <exercise label="rq-sets-set-equality">
-      <statement>
-        <p>
-          Describe a general technique for proving that two sets are equal.
-        </p>
-      </statement>
-      <response/>
-    </exercise>
-
-  </reading-questions>
     <!-- Exercises with Solutions  -->
     <!-- File: sets.xml  -->
     <!-- Title: Preliminaries -->

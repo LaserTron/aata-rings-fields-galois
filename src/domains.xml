@@ -1190,57 +1190,6 @@
 
   </section>
 
-    <reading-questions>
-
-    <exercise label="rq-domains-abstract">
-      <statement>
-        <p>
-          Integral domains are an abstraction of which two fundamental rings that we have already studied?
-        </p>
-      </statement>
-      <response/>
-    </exercise>
-
-    <exercise label="rq-domains-domina-types">
-      <statement>
-        <p>
-          What are the various types of integral domains defined in this section?
-        </p>
-      </statement>
-      <response/>
-    </exercise>
-
-    <exercise label="rq-domains-ring-of-fractions">
-      <statement>
-        <p>
-          The field of fractions of a ring abstracts what idea from basic mathematics?
-        </p>
-      </statement>
-      <response/>
-    </exercise>
-
-    <exercise label="rq-domains-max-ideals">
-      <statement>
-        <p>
-          In the previous chapter we had a theorem about irreducible polynomials generating maximal ideals.
-          Which theorem in this chapter generalizes this previous result?
-        </p>
-      </statement>
-      <response/>
-    </exercise>
-
-    <exercise label="rq-domains-UFDs">
-      <statement>
-        <p>
-          Describe an example which is a <init>UFD</init>,
-          but not a <init>PID</init>.
-        </p>
-      </statement>
-      <response/>
-    </exercise>
-
-  </reading-questions>
-
     <!-- Exercises with Solutions  -->
     <!-- File: domains.xml  -->
     <!-- Title: Integral Domains -->

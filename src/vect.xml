@@ -526,62 +526,6 @@
     </theorem>
 
   </section>
-
-    <reading-questions>
-
-    <exercise label="rq-vect-axioms">
-      <statement>
-        <p>
-          Why do the axioms of a vector space appear to only have four conditions,
-          rather than the ten you may have seen the first time you saw an axiomatic definition?
-        </p>
-      </statement>
-      <response/>
-    </exercise>
-
-    <exercise label="rq-vect-square-root">
-      <statement>
-        <p>
-          The set <m>V={\mathbb Q}(\sqrt{11})=\{a+b\sqrt{11}\mid a,b\in{\mathbb Q}\}</m> is a vector space.
-          Carefully define the operations on this set that will make this possible.
-          Describe the subspace spanned by <m>S=\{\mathbf{u}\}</m>,
-          where <m>\mathbf{u}=3+\frac{2}{7}\sqrt{11}\in V</m>.
-        </p>
-      </statement>
-      <response/>
-    </exercise>
-
-    <exercise label="rq-vect-linear-independence">
-      <statement>
-        <p>
-          Write a long paragraph, or a short essay,
-          on the importance of linear independence in linear algebra.
-        </p>
-      </statement>
-      <response/>
-    </exercise>
-
-    <exercise label="rq-vect-spanning">
-      <statement>
-        <p>
-          Write a long paragraph, or a short essay,
-          on the importance of spanning sets in linear algebra.
-        </p>
-      </statement>
-      <response/>
-    </exercise>
-
-    <exercise label="rq-vect-linear-combinations">
-      <statement>
-        <p>
-          <q>Linear algebra is all about linear combinations.</q>
-          Explain why you might say this.
-        </p>
-      </statement>
-      <response/>
-    </exercise>
-
-  </reading-questions>
     <!-- Exercises with Solutions  -->
     <!-- File: vect.xml  -->
     <!-- Title: Vector Spaces -->

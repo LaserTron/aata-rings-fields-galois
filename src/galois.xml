@@ -1090,39 +1090,6 @@
 
   </section>
 
-
-    <reading-questions>
-
-    <exercise label="rq-galois-group">
-      <statement>
-        <p>
-          What is the Galois group of a field extension?
-        </p>
-      </statement>
-      <response/>
-    </exercise>
-
-    <exercise label="rq-galois-conjugate">
-      <statement>
-        <p>
-          When are two elements of a field extension conjugate? (In other words,
-          what is the definition?)
-        </p>
-      </statement>
-      <response/>
-    </exercise>
-
-    <exercise label="rq-galois-fund-theory">
-      <statement>
-        <p>
-          Summarize the nature and importance of the Fundamental Theorem of Galois Theory.
-          Capture the essence of the result without getting bogged down in too many details.
-        </p>
-      </statement>
-      <response/>
-    </exercise>
-
-  </reading-questions>
     <!-- Exercises with Solutions  -->
     <!-- File: galois.xml  -->
     <!-- Title: Galois Theory -->
