@@ -18,6 +18,10 @@
       Their proof rests on the class equation,
       which in turn is built from the group actions introduced in <xref ref="groups-section-groups-acting-on-sets"/>.
     </p>
+    <p>
+      This chapter was restructured and retitled by Claude, Anthropic's AI model, at the course instructor's direction;
+      the mathematical exposition below is Thomas W. Judson's original text.
+    </p>
   </introduction>
 
   <section xml:id="actions-section-class-equation">

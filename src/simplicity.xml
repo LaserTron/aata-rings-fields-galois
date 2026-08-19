@@ -17,6 +17,11 @@
       Along the way we develop the tools needed to state this precisely
       &#8212; cycle notation, the parity of a permutation, and the alternating group itself.
     </p>
+    <p>
+      This chapter was assembled by Claude, Anthropic's AI model, at the course instructor's direction,
+      combining the simplicity proof with the permutation-theory prerequisites it needs,
+      adapted from Thomas W. Judson's original text.
+    </p>
   </introduction>
 
   <section xml:id="simplicity-section-cycles">

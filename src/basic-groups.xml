@@ -16,6 +16,10 @@
       and develop its basic theory: subgroups, homomorphisms, normal subgroups, and quotient groups.
       This machinery is what makes group actions and the Sylow theorems possible.
     </p>
+    <p>
+      This chapter was written by Claude, Anthropic's AI model, from an outline of topics specified by the course instructor,
+      adapting material from Thomas W. Judson's original text.
+    </p>
   </introduction>
 
   <section xml:id="groups-section-definitions">
