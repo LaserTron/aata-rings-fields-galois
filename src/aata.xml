@@ -31,6 +31,8 @@
     <xi:include href="./vect.xml" />                        <!-- Vector Spaces -->
     <xi:include href="./fields.xml" />                      <!-- Extension Fields -->
     <xi:include href="./finite.xml" />                      <!-- Finite Fields -->
+    <xi:include href="./basic-groups.xml" />                <!-- Groups -->
+    <xi:include href="./simplicity.xml" />                  <!-- The Simplicity of A_n -->
     <xi:include href="./actions.xml" />                     <!-- Group Actions -->
     <xi:include href="./galois.xml" />                      <!-- Galois Theory -->
     <xi:include href="./galois-applications.xml" />         <!-- Applications of Galois Theory -->

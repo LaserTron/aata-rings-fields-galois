@@ -1,0 +1,344 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- This file is part of the book                    -->
+<!--                                                  -->
+<!-- Abstract Algebra: Theory and Applications        -->
+<!--                                                  -->
+<!-- Text: Copyright (C) 1997-2026  Thomas W. Judson  -->
+<!-- See the file COPYING for copying conditions.     -->
+<chapter xmlns:xi="http://www.w3.org/2001/XInclude" xml:id="simplicity">
+  <title>The Simplicity of <m>A_n</m></title>
+  <introduction>
+    <p>
+      A group with no nontrivial proper normal subgroups is <term>simple</term><idx><h>Group</h><h>simple</h></idx><idx><h>Simple group</h></idx>.
+      The cyclic groups <m>{\mathbb Z}_p</m>, <m>p</m> prime, are trivially simple,
+      since they have no proper subgroups at all.
+      Our goal in this chapter is a much less trivial example:
+      the alternating group <m>A_n</m> is simple for <m>n \geq 5</m>.
+      Along the way we develop the tools needed to state this precisely
+      &#8212; cycle notation, the parity of a permutation, and the alternating group itself.
+    </p>
+  </introduction>
+
+  <section xml:id="simplicity-section-cycles">
+    <title>Cycle Decomposition</title>
+    <p>
+      A permutation <m>\sigma \in S_n</m> is a <term>cycle of length</term><idx><h>Cycle</h><h>definition of</h></idx>
+      <m>k</m> if there exist <m>a_1, \ldots, a_k</m> such that
+      <m>\sigma(a_1) = a_2, \sigma(a_2) = a_3, \ldots, \sigma(a_k) = a_1</m>,
+      and <m>\sigma</m> fixes every other element.
+      We write <m>(a_1, a_2, \ldots, a_k)</m> for this cycle.
+      <notation>
+        <usage><m>(a_1, a_2, \ldots, a_k )</m></usage>
+        <description>cycle of length <m>k</m></description>
+      </notation>
+      For example, in <m>S_7</m>,
+      <md>
+        \begin{pmatrix}
+        1 &amp; 2 &amp; 3 &amp; 4 &amp; 5 &amp; 6 &amp; 7\\
+        6 &amp; 3 &amp; 5 &amp; 1 &amp; 4 &amp; 2 &amp; 7
+        \end{pmatrix}
+        = (1\, 6\, 2\, 3\, 5\, 4 )
+      </md>
+      is a single cycle, whereas
+      <md>
+        \begin{pmatrix}
+        1 &amp; 2 &amp; 3 &amp; 4 &amp; 5 &amp; 6 \\
+        2 &amp; 4 &amp; 1 &amp; 3 &amp; 6 &amp; 5
+        \end{pmatrix}
+        = (1\, 2\, 4\, 3)(5\, 6)
+      </md>
+      is not a cycle, but a product of a <m>4</m>-cycle and a <m>2</m>-cycle.
+    </p>
+
+    <p>
+      Two cycles <m>(a_1, \ldots, a_k)</m> and <m>(b_1, \ldots, b_l)</m> are
+      <term>disjoint</term><idx><h>Cycle</h><h>disjoint</h></idx>
+      if no <m>a_i</m> equals any <m>b_j</m>.
+    </p>
+
+    <proposition xml:id="simplicity-proposition-disjoint-commute">
+      <statement>
+        <p>
+          Disjoint cycles commute.
+        </p>
+      </statement>
+      <proof>
+        <p>
+          Let <m>\sigma = (a_1, \ldots, a_k)</m> and <m>\tau = (b_1, \ldots, b_l)</m> be disjoint.
+          If <m>x</m> is fixed by both, then <m>\sigma\tau(x) = x = \tau\sigma(x)</m>.
+          If <m>x = a_i</m>, then <m>\tau</m> fixes <m>a_i</m> (since the cycles are disjoint), so
+          <md>
+            \sigma\tau(a_i) = \sigma(a_i) = \tau(\sigma(a_i)) = \tau\sigma(a_i)
+          </md>,
+          using that <m>\tau</m> also fixes <m>\sigma(a_i)</m>, another <m>a_j</m>.
+          The case <m>x = b_i</m> is symmetric.
+        </p>
+      </proof>
+    </proposition>
+
+    <theorem xml:id="simplicity-theorem-cycle-decomposition">
+      <statement>
+        <p>
+          Every permutation in <m>S_n</m> can be written as a product of disjoint cycles.
+        </p>
+      </statement>
+      <proof>
+        <p>
+          Let <m>\sigma \in S_n</m> and set <m>X_1 = \{\sigma(1), \sigma^2(1), \ldots\}</m>,
+          a finite set since <m>\{1, \ldots, n\}</m> is finite.
+          Let <m>i</m> be the first integer not in <m>X_1</m> and set <m>X_2 = \{\sigma(i), \sigma^2(i), \ldots\}</m>;
+          continue in this way to obtain finite, pairwise disjoint sets <m>X_1, \ldots, X_r</m>
+          covering <m>\{1, \ldots, n\}</m>.
+          Let <m>\sigma_j</m> agree with <m>\sigma</m> on <m>X_j</m> and fix everything else.
+          Each <m>\sigma_j</m> is a cycle, the <m>\sigma_j</m> are pairwise disjoint since the <m>X_j</m> are,
+          and <m>\sigma = \sigma_1 \sigma_2 \cdots \sigma_r</m>.
+        </p>
+      </proof>
+    </theorem>
+  </section>
+
+  <section xml:id="simplicity-section-transpositions">
+    <title>Transpositions and the Alternating Group</title>
+    <p>
+      A cycle of length <m>2</m> is a <term>transposition</term><idx><h>Transposition</h></idx>.
+      Since
+      <md>
+        (a_1, a_2, \ldots, a_n ) = (a_1, a_n ) (a_1, a_{n-1} ) \cdots ( a_1, a_3 ) (a_1, a_2 )
+      </md>,
+      every cycle, and hence every permutation, is a product of transpositions
+      &#8212; though not uniquely so.
+      What is invariant is the parity of the number of transpositions used.
+    </p>
+
+    <lemma xml:id="simplicity-lemma-identity-even">
+      <statement>
+        <p>
+          If the identity is written as a product of <m>r</m> transpositions,
+          <m>\identity = \tau_1 \tau_2 \cdots \tau_r</m>, then <m>r</m> is even.
+        </p>
+      </statement>
+      <proof>
+        <p>
+          We induct on <m>r</m>.
+          A single transposition is not the identity, so <m>r \gt 1</m>,
+          and if <m>r = 2</m> we are done.
+          Suppose <m>r \gt 2</m>.
+          The last two transpositions <m>\tau_{r-1}\tau_r</m>,
+          with <m>a, b, c, d</m> distinct, satisfy one of
+          <md>
+            <mrow>(a, b)(a, b) &amp; = \identity</mrow>
+            <mrow>(b, c)(a, b) &amp; = (a, c)(b, c)</mrow>
+            <mrow>(c, d)(a, b) &amp; = (a, b)(c, d)</mrow>
+            <mrow>(a, c)(a, b) &amp; = (a, b)(b, c)</mrow>
+          </md>.
+          In the first case, deleting <m>\tau_{r-1}\tau_r</m> leaves the identity as a product of
+          <m>r-2</m> transpositions, even by induction, so <m>r</m> is even.
+          In each other case, substituting the right-hand side pushes the last occurrence of <m>a</m>
+          one transposition earlier without changing the total count;
+          repeating this process, either two adjacent transpositions eventually cancel
+          &#8212; reducing to the first case &#8212;
+          or <m>a</m> would be shuffled into the very first transposition alone,
+          which is impossible since the identity fixes <m>a</m>.
+          So the first case must eventually occur, and <m>r</m> is even.
+        </p>
+      </proof>
+    </lemma>
+
+    <theorem xml:id="simplicity-theorem-even-odd">
+      <statement>
+        <p>
+          If a permutation can be written as a product of an even number of transpositions,
+          then every such product for it has an even number of transpositions;
+          likewise for odd.
+        </p>
+      </statement>
+      <proof>
+        <p>
+          Suppose <m>\sigma = \sigma_1 \cdots \sigma_m = \tau_1 \cdots \tau_n</m> with <m>m</m> even.
+          Then
+          <md>
+            \identity = \sigma \sigma_m \cdots \sigma_1 = \tau_1 \cdots \tau_n \sigma_m \cdots \sigma_1
+          </md>,
+          a product of <m>n + m</m> transpositions,
+          which is even by <xref ref="simplicity-lemma-identity-even"/>;
+          since <m>m</m> is even, so is <m>n</m>.
+          The odd case is identical.
+        </p>
+      </proof>
+    </theorem>
+
+    <p>
+      By <xref ref="simplicity-theorem-even-odd"/>, it is well-defined to call a permutation
+      <term>even</term><idx><h>Permutation</h><h>even</h></idx>
+      or <term>odd</term><idx><h>Permutation</h><h>odd</h></idx>
+      according to the parity of any expression for it as a product of transpositions.
+      The even permutations in <m>S_n</m> form the
+      <term>alternating group</term><idx><h>Group</h><h>alternating</h></idx> <m>A_n</m>.
+      <notation>
+        <usage><m>A_n</m></usage>
+        <description>the alternating group on <m>n</m> letters</description>
+      </notation>
+    </p>
+
+    <theorem xml:id="simplicity-theorem-an-subgroup">
+      <statement>
+        <p>
+          <m>A_n</m> is a subgroup of <m>S_n</m>,
+          and for <m>n \geq 2</m> it has order <m>n!/2</m>.
+        </p>
+      </statement>
+      <proof>
+        <p>
+          A product of even permutations is even, so <m>A_n</m> is closed;
+          the identity is even; and if <m>\sigma = \sigma_1 \cdots \sigma_r</m> with <m>r</m> even,
+          then <m>\sigma^{-1} = \sigma_r \cdots \sigma_1</m> is also a product of <m>r</m> transpositions.
+          So <m>A_n \leq S_n</m>.
+        </p>
+        <p>
+          For the order, fix a transposition <m>\tau \in S_n</m> (possible since <m>n \geq 2</m>)
+          and let <m>B_n</m> be the set of odd permutations.
+          The map <m>A_n \rightarrow B_n</m> given by <m>\mu \mapsto \tau\mu</m> is a bijection
+          &#8212; it is injective by cancellation, and its inverse is the same map, since
+          <m>\tau(\tau \mu) = \mu</m> &#8212;
+          so <m>|A_n| = |B_n| = |S_n|/2 = n!/2</m>.
+        </p>
+      </proof>
+    </theorem>
+  </section>
+
+  <section xml:id="simplicity-section-main">
+    <title>Simplicity of <m>A_n</m></title>
+    <p>
+      We now show that <m>A_n</m> has no proper nontrivial normal subgroups when <m>n \geq 5</m>.
+      The proof proceeds by showing that any nontrivial normal subgroup of <m>A_n</m> must contain a
+      <m>3</m>-cycle, and that a normal subgroup containing a single <m>3</m>-cycle must already be all of <m>A_n</m>.
+    </p>
+
+    <lemma xml:id="simplicity-lemma-3cycles-generate">
+      <statement>
+        <p>
+          For <m>n \geq 3</m>, <m>A_n</m> is generated by <m>3</m>-cycles.
+        </p>
+      </statement>
+      <proof>
+        <p>
+          Every element of <m>A_n</m> is a product of pairs of transpositions,
+          and every such pair reduces to <m>3</m>-cycles:
+          <md>
+            <mrow>(a,b)(a,b) &amp; = \identity</mrow>
+            <mrow>(a,b)(c,d) &amp; = (a,c,b)(a,c,d)</mrow>
+            <mrow>(a,b)(a,c) &amp; = (a,c,b)</mrow>
+          </md>.
+        </p>
+      </proof>
+    </lemma>
+
+    <lemma xml:id="simplicity-lemma-normal-contains-3cycle">
+      <statement>
+        <p>
+          Let <m>n \geq 3</m> and let <m>N \trianglelefteq A_n</m>.
+          If <m>N</m> contains a <m>3</m>-cycle, then <m>N = A_n</m>.
+        </p>
+      </statement>
+      <proof>
+        <p>
+          Every <m>3</m>-cycle is a product of <m>3</m>-cycles of the special form <m>(i,j,k)</m>
+          with <m>i, j</m> fixed and <m>k</m> varying, since
+          <md>
+            <mrow>(i, a, j) &amp; = (i, j, a)^2</mrow>
+            <mrow>(i, a, b) &amp; = (i, j, b) (i, j, a)^2</mrow>
+            <mrow>(j, a, b) &amp; = (i, j, b)^2 (i, j, a)</mrow>
+            <mrow>(a, b, c) &amp; = (i, j, a)^2 (i, j, c) (i, j, b)^2 (i, j, a)</mrow>
+          </md>.
+          Suppose <m>N</m> contains a <m>3</m>-cycle <m>(i, j, a)</m>.
+          By <xref ref="groups-theorem-normal-conjugation"/>, <m>N</m> is closed under conjugation, so
+          <md>
+            [(i, j)(a, k)](i, j, a)^2 [(i, j)(a, k)]^{-1} = (i, j, k)
+          </md>
+          is in <m>N</m> for every <m>k</m>.
+          So <m>N</m> contains every <m>(i,j,k)</m>,
+          which by <xref ref="simplicity-lemma-3cycles-generate"/> generate <m>A_n</m>;
+          hence <m>N = A_n</m>.
+        </p>
+      </proof>
+    </lemma>
+
+    <lemma xml:id="simplicity-lemma-nontrivial-has-3cycle">
+      <statement>
+        <p>
+          For <m>n \geq 5</m>, every nontrivial normal subgroup <m>N</m> of <m>A_n</m> contains a <m>3</m>-cycle.
+        </p>
+      </statement>
+      <proof>
+        <p>
+          Let <m>\sigma \neq \identity</m> be in <m>N</m>, and write it as a product of disjoint cycles
+          (<xref ref="simplicity-theorem-cycle-decomposition"/>).
+          There are four cases, beyond <m>\sigma</m> already being a <m>3</m>-cycle.
+        </p>
+        <p>
+          <term>A cycle of length <m>\gt 3</m></term>: <m>\sigma = \tau(a_1, a_2, \ldots, a_r)</m>, <m>r \gt 3</m>.
+          Since <m>N</m> is normal, <m>(a_1,a_2,a_3)\sigma(a_1,a_2,a_3)^{-1} \in N</m>,
+          hence so is
+          <md>
+            <mrow>\sigma^{-1}(a_1, a_2, a_3)\sigma(a_1, a_2, a_3)^{-1}
+            &amp; = (a_1, a_r, \ldots, a_2 )(a_1, a_2, a_3) (a_1, a_2, \ldots, a_r)(a_1, a_3, a_2)</mrow>
+            <mrow>&amp; = (a_1, a_3, a_r)</mrow>
+          </md>,
+          a <m>3</m>-cycle in <m>N</m>.
+        </p>
+        <p>
+          <term>Two <m>3</m>-cycles</term>: <m>\sigma = \tau(a_1,a_2,a_3)(a_4,a_5,a_6)</m>.
+          As above, <m>N</m> contains
+          <md>
+            \sigma^{-1}(a_1, a_2, a_4) \sigma(a_1, a_2, a_4)^{-1} = (a_1, a_4, a_2, a_6, a_3)
+          </md>,
+          a <m>5</m>-cycle, reducing to the previous case.
+        </p>
+        <p>
+          <term>A <m>3</m>-cycle and transpositions</term>: <m>\sigma = \tau(a_1,a_2,a_3)</m>,
+          <m>\tau</m> a product of disjoint transpositions.
+          Then <m>\sigma^2 = \tau^2(a_1,a_2,a_3)^2 = (a_1,a_3,a_2) \in N</m>,
+          a <m>3</m>-cycle.
+        </p>
+        <p>
+          <term>Only transpositions</term>: <m>\sigma = \tau(a_1,a_2)(a_3,a_4)</m>,
+          <m>\tau</m> a product of an even number of further disjoint transpositions.
+          As before, <m>N</m> contains
+          <md>
+            \sigma^{-1}(a_1, a_2, a_3)\sigma(a_1, a_2, a_3)^{-1} = (a_1, a_3)(a_2, a_4)
+          </md>.
+          Since <m>n \geq 5</m>, choose <m>b \notin \{a_1,a_2,a_3,a_4\}</m> and let <m>\mu = (a_1,a_3,b)</m>.
+          Conjugating again, <m>N</m> contains
+          <md>
+            \mu^{-1} (a_1, a_3)(a_2, a_4) \mu (a_1, a_3)(a_2, a_4) = (a_1, a_3, b)
+          </md>,
+          a <m>3</m>-cycle.
+        </p>
+        <p>
+          Every case produces a <m>3</m>-cycle in <m>N</m>.
+        </p>
+      </proof>
+    </lemma>
+
+    <theorem xml:id="simplicity-theorem-an-simple">
+      <title>Simplicity of <m>A_n</m></title>
+      <idx>
+        <h>Simple group</h>
+        <h>alternating group is</h>
+      </idx>
+      <statement>
+        <p>
+          The alternating group <m>A_n</m> is simple for <m>n \geq 5</m>.
+        </p>
+      </statement>
+      <proof>
+        <p>
+          Let <m>N</m> be a nontrivial normal subgroup of <m>A_n</m>.
+          By <xref ref="simplicity-lemma-nontrivial-has-3cycle"/>, <m>N</m> contains a <m>3</m>-cycle.
+          By <xref ref="simplicity-lemma-normal-contains-3cycle"/>, <m>N = A_n</m>.
+          So <m>A_n</m> has no proper nontrivial normal subgroups.
+        </p>
+      </proof>
+    </theorem>
+  </section>
+</chapter>

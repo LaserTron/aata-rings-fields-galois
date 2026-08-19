@@ -290,7 +290,7 @@
 
       <proof>
         <p>
-          We know that <m>|G|/|G_x|</m> is the number of left cosets of <m>G_x</m> in <m>G</m> by Lagrange's Theorem (<xref ref="cosets-theorem-lagrange"/>).
+          We know that <m>|G|/|G_x|</m> is the number of left cosets of <m>G_x</m> in <m>G</m> by Lagrange's Theorem (<xref ref="groups-theorem-lagrange"/>).
           We will define a bijective  map <m>\phi</m> between the orbit
           <m>{\mathcal O}_x</m> of <m>X</m> and the set of left cosets
           <m>{\mathcal L}_{G_x}</m> of <m>G_x</m> in <m>G</m>.
@@ -382,6 +382,46 @@
         Thus, the class equation for <m>D_4</m> is <m>8 = 2 + 2 + 2 + 2</m>.
       </p>
     </example>
+    <theorem xml:id="actions-theorem-conjugate-cycles">
+      <statement>
+        <p>
+          Two cycles <m>\tau</m> and <m>\mu</m> in <m>S_n</m> have the same length if and only if there exists a
+          <m>\sigma \in S_n</m> such that <m>\mu = \sigma \tau \sigma^{-1}</m>.
+        </p>
+      </statement>
+
+      <proof>
+        <p>
+          Suppose that
+          <md>
+            <mrow>\tau &amp; = (a_1, a_2, \ldots, a_k )</mrow>
+            <mrow>\mu  &amp; = (b_1, b_2, \ldots, b_k )</mrow>
+          </md>.
+          Define <m>\sigma</m> to be the permutation
+          <md>
+            <mrow>\sigma( a_1 ) &amp; = b_1</mrow>
+            <mrow>\sigma( a_2 ) &amp; = b_2</mrow>
+            <mrow>&amp; \aatavdots{=}</mrow>
+            <mrow>\sigma( a_k ) &amp; = b_k</mrow>
+          </md>.
+          Then <m>\mu = \sigma \tau \sigma^{-1}</m>.
+        </p>
+
+        <p>
+          Conversely, suppose that <m>\tau = (a_1, a_2, \ldots,
+          a_k )</m> is a <m>k</m>-cycle and <m>\sigma \in S_n</m>.
+          If <m>\sigma( a_i ) = b</m> and
+          <m>\sigma( a_{(i \bmod k) + 1}) = b'</m>, then <m>\mu( b) = b'</m>.
+          Hence,
+          <md>
+            \mu = ( \sigma(a_1), \sigma(a_2), \ldots, \sigma(a_k) )
+          </md>.
+          Since <m>\sigma</m> is one-to-one and onto,
+          <m>\mu</m> is a cycle of the same length as <m>\tau</m>.
+        </p>
+      </proof>
+    </theorem>
+
         <!-- %Example corrected.  There are 5 classes. TWJ 9/7/2010 -->
         <!-- %Example clarified.  Suggested by B. Whetter.  TWJ 11/17/2012 -->
     <example xml:id="actions-example-conjugacy-class-sn">
@@ -390,7 +430,7 @@
         We begin with cycles.
         Suppose that <m>\sigma = ( a_1, \ldots,
         a_k)</m> is a cycle and let <m>\tau \in S_n</m>.
-        By <xref ref="cosets-theorem-cycle-length-theorem"/>,
+        By <xref ref="actions-theorem-conjugate-cycles"/>,
         <md>
           \tau \sigma \tau^{-1} = ( \tau( a_1), \ldots, \tau(a_k))
         </md>.

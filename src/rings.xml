@@ -418,6 +418,76 @@
         is in <m>T</m>.
       </p>
     </example>
+
+    <proposition xml:id="rings-proposition-zn-equiv-classes">
+      <statement>
+        <p>
+          Let <m>{\mathbb Z}_n</m> be the set of equivalence classes of the integers mod <m>n</m> and <m>a,
+          b, c \in {\mathbb Z}_n</m>.
+
+          <ol>
+            <li>
+              <p>
+                Addition and multiplication are commutative:
+                <md>
+                  <mrow>a + b &amp; \equiv b + a \pmod{ n}</mrow>
+                  <mrow>a  b &amp; \equiv b  a \pmod{ n}</mrow>
+                </md>.
+              </p>
+            </li>
+
+            <li>
+              <p>
+                Addition and multiplication are associative:
+                <md>
+                  <mrow>(a + b) + c &amp; \equiv  a + (b + c)\pmod{ n}</mrow>
+                  <mrow>(a  b) c &amp; \equiv  a   (b  c) \pmod{ n}</mrow>
+                </md>.
+              </p>
+            </li>
+
+            <li>
+              <p>
+                There are both additive and multiplicative identities:
+                <md>
+                  <mrow>a + 0  &amp; \equiv  a \pmod{ n}</mrow>
+                  <mrow>a \cdot  1  &amp; \equiv  a \pmod{ n}</mrow>
+                </md>.
+              </p>
+            </li>
+
+            <li>
+              <p>
+                Multiplication distributes over addition:
+                <md>
+                  a  (b  + c)  \equiv a  b + a  c  \pmod{ n}
+                </md>.
+              </p>
+            </li>
+
+            <li>
+              <p>
+                For every integer <m>a</m> there is an additive inverse <m>-a</m>:
+                <md>
+                  a + (-a)  \equiv 0 \pmod{ n}
+                </md>.
+              </p>
+            </li>
+
+            <li>
+              <p>
+                Let <m>a</m> be a nonzero integer.
+                Then <m>\gcd(a,n) = 1</m> if and only if there exists a multiplicative inverse <m>b</m> for <m>a \pmod{n}</m>;
+                that is, a nonzero integer <m>b</m> such that
+                <md>
+                  a  b  \equiv 1 \pmod{ n}
+                </md>.
+              </p>
+            </li>
+          </ol>
+        </p>
+      </statement>
+    </proposition>
   </section>
 
   <section xml:id="rings-section-domains-and-fields">
@@ -592,7 +662,7 @@
       <p>
         For every prime <m>p</m>,
         <m>{\mathbb Z}_p</m> is a field of characteristic <m>p</m>.
-        By <xref ref="groups-proposition-zn-equiv-classes"/>,
+        By <xref ref="rings-proposition-zn-equiv-classes"/>,
         every nonzero element in <m>{\mathbb Z}_p</m> has an inverse;
         hence, <m>{\mathbb Z}_p</m> is a field.
         If <m>a</m> is any nonzero element in the field, then <m>pa =0</m>,
@@ -952,7 +1022,7 @@
       The map <m>\phi : R \rightarrow R/I</m> is often called the
       <term>natural</term><idx><h>Homomorphism</h><h>natural</h></idx> or
       <idx><h>Homomorphism</h><h>canonical</h></idx><term>canonical homomorphism</term>.
-      In ring theory we have isomorphism theorems relating ideals and ring homomorphisms similar to the isomorphism theorems for groups that relate normal subgroups and homomorphisms in <xref ref="homomorph"/>.
+      In ring theory we have isomorphism theorems relating ideals and ring homomorphisms similar to the isomorphism theorems for groups that relate normal subgroups and homomorphisms in <xref ref="groups-theorem-first-isomorphism"/>.
       We will prove only the First Isomorphism Theorem for rings in this chapter and leave the proofs of the other two theorems as exercises.
       All of the proofs are similar to the proofs of the isomorphism theorems for groups.
     </p>
