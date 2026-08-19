@@ -9,8 +9,8 @@
     <target name="web" format="html" source="aata.xml" publication="publication/publication.ptx"/>
     <target name="french" format="html" source="aata.xml" publication="publication/publication-french.ptx"/>
     <target name="runestone" format="html" source="aata.xml" publication="publisher/runestone.xml"/>
-    <target name="print" format="pdf" pdf-method="xelatex" source="aata.xml" publication="publication/publication.ptx"/>
-    <target name="print-latex" format="latex" source="aata.xml" publication="publication/publication.ptx"/>
-    <target name="print-compact" format="pdf" pdf-method="xelatex" source="aata.xml" publication="publication/publication-printable.ptx"/>
+    <target name="print" format="pdf" pdf-method="xelatex" source="aata.xml" publication="publication/publication.ptx" xsl="print-frontmatter-fix.xsl"/>
+    <target name="print-latex" format="latex" source="aata.xml" publication="publication/publication.ptx" xsl="print-frontmatter-fix.xsl"/>
+    <target name="print-compact" format="pdf" pdf-method="xelatex" source="aata.xml" publication="publication/publication-printable.ptx" xsl="print-frontmatter-fix.xsl"/>
   </targets>
 </project>

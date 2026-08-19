@@ -87,17 +87,37 @@ denser column rather than just visually cropping the normal PDF.
 ### Nicely printable (2-up, landscape, long-edge-bound) PDF
 
 ```bash
+scripts/build-printable-pdf.sh
+```
+
+This is a convenience wrapper for the two steps below — use it if `output/print-compact`
+isn't already built, or if you just want the one command:
+
+```bash
 .venv/bin/pretext build print-compact   # if not already built
 scripts/make-printable-pdf.sh
 ```
 
-This runs `pdfjam --nup 2x1 --landscape` over `output/print-compact/aata.pdf`, placing two
-consecutive pages side by side per landscape sheet in normal reading order (no booklet/
-signature reordering), skipping the redundant half-title page. Bound along the long edge,
-opening the finished book flat shows a spread of two sheet-sides at once — four original
-pages in one view. Output: `output/print-compact/aata-printable.pdf`.
+`make-printable-pdf.sh` runs `pdfjam --nup 2x1 --landscape` over
+`output/print-compact/aata.pdf`, placing two consecutive pages side by side per landscape
+sheet in normal reading order (no booklet/signature reordering), skipping the redundant
+half-title page. Bound along the long edge, opening the finished book flat shows a spread
+of two sheet-sides at once — four original pages in one view. Output:
+`output/print-compact/aata-printable.pdf`.
 
-If you deploy the HTML edition to a Jekyll-based host (e.g. GitHub Pages) rather than using
-`pretext deploy`, make sure a `.nojekyll` file ends up alongside `output/web/index.html` —
-Jekyll silently drops any directory starting with `_`, which is where all of the site's CSS
-and JS live (`output/web/_static/`).
+### Packaging the web edition for upload (e.g. to cPanel)
+
+```bash
+scripts/build-web-zip.sh
+```
+
+Rebuilds `output/web` from a clean slate (pretext's build is incremental and never deletes
+stale output for removed source content, so a full rebuild is the only way to guarantee no
+orphaned pages), strips any macOS `.DS_Store`/`._*` junk, adds an empty `.nojekyll` file,
+and zips the result to `aata-web.zip` at the repository root. Upload that zip via a cPanel
+File Manager (or similar) and extract it in place.
+
+The `.nojekyll` file is only needed if this same zip is ever deployed to a Jekyll-based host
+(e.g. GitHub Pages instead of `pretext deploy`) — harmless for cPanel, but Jekyll silently
+drops any directory starting with `_`, which is where the site's CSS and JS live
+(`output/web/_static/`).
