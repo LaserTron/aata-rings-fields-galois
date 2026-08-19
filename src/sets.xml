@@ -2099,41 +2099,4 @@
     </biblio>
   </references>
 
-
-
-  <section xml:id="sets-section-cited-results">
-    <title>Results Cited From Later Chapters</title>
-
-    <introduction>
-      <p>
-        This edition omits several chapters of the complete text,
-        but material later in this book still refers back to results from those chapters by name.
-        To keep those cross-references working,
-        the specific definitions, theorems, propositions, and exercises they cite are collected here,
-        organized by the chapter of the complete edition in which they originally appeared.
-      </p>
-    </introduction>
-
-    <subsection xml:id="sets-subsection-cited-struct">
-      <title>From &#8220;The Structure of Groups&#8221;</title>
-      <theorem xml:id="struct-theorem-finite-abelian-groups">
-        <title>Fundamental Theorem of Finite Abelian Groups</title>
-        <idx>
-        <h>Fundamental Theorem</h>
-        <h>of Finite Abelian Groups</h>
-        </idx>
-        <statement>
-          <p>
-            Every finite abelian group <m>G</m> is isomorphic to a direct product of cyclic groups of the form
-            <md>
-              {\mathbb Z}_{p_1^{ \alpha_1 }} \times {\mathbb Z}_{p_2^{ \alpha_2 }} \times \cdots \times {\mathbb Z}_{p_n^{ \alpha_n }}
-            </md>
-            where the <m>p_i</m>'s are primes
-            (not necessarily distinct).
-          </p>
-        </statement>
-      </theorem>
-    </subsection>
-
-  </section>
 </appendix>

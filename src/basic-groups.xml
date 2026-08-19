@@ -598,24 +598,24 @@
     </p>
       <proposition xml:id="abelian-product-order-lcm">
 	<statement>
-	  <p> If <m>A</m> is an abelian group then there exists <m>g\in G</m> such that <m>|g| = e(G)</m>.
+	  <p> If <m>A</m> is an abelian group then there exists <m>g\in A</m> such that <m>|g| = e(A)</m>.
 	  </p>
 	</statement>
 	<proof>
 	  <p>
-	    First note that if a positive integer <m>k</m> divides <m>|g|</m> so that <m>|g| = kr</m> then <m>|g^k|=r</m>. Indeed, since <m>(g^k)^r=e</m> we must have that the order of <m>g^k</m> divides <m>r</m>. Now if <m>|g^k|=r'\lt k</m> then <m>g^{kr'}=e</m>, which contradicts the definition of order since <m>|g| = kr > kr'</m>.
+	    First note that if a positive integer <m>k</m> divides <m>|g|</m> so that <m>|g| = kr</m> then <m>|g^k|=r</m>. Indeed, since <m>(g^k)^r=e</m> we must have that the order of <m>g^k</m> divides <m>r</m>. Now if <m>|g^k|=r'\lt r</m> then <m>g^{kr'}=e</m>, which contradicts the definition of order since <m>|g| = kr > kr'</m>.
 	  </p>
 	  <p>In particular this enables us to construct for <m>g</m> an element of any order dividing <m>|g|</m>.</p>
 	  <p> Suppose now that <m>|g|,|h|</m> are relatively prime. Say their orders are <m>n,m</m> respectively. On the one hand <m>|gh|=q</m> must divide <m>nm</m>. Now note that <md>
-	    1= (gh)^q = g^q=h^q \Rightarrow g^q = h^{-q}.
+	    e = (gh)^q = g^qh^q \Rightarrow g^q = h^{-q}.
 	    </md> which means that
 	    <md>
 	      g^{qm} = (g^q)^m=(h^{-q})^m=(h^m)^{-q}
 	    </md>
-	  So <m>n</m>, the order of <m>g</m>, must divide <m>qm</m> and since <m>\gcd(m,n)=1</m> we must have that <m>n</m> divides <m>q</m>. A symmetric argument tells us that <m>m</m> also divides <m>q</m>, so alltogether we must have <m>q=nm</m>.</p>
+	  So <m>n</m>, the order of <m>g</m>, must divide <m>qm</m> and since <m>\gcd(m,n)=1</m> we must have that <m>n</m> divides <m>q</m>. A symmetric argument tells us that <m>m</m> also divides <m>q</m>, so altogether we must have <m>q=nm</m>.</p>
 
-	  <p>We finally construct the element that realized the order. Consider the set of all orders of elements of <m>A</m>. For every prime divisor <m>p</m> of some order let <m>p^r</m> be the maximal <m>p</m>-power that divides the order of some element. By taking powers of elements we can ensure that for every such maximal prime power there is an elent of <m>A</m> that has that prime power order. Let <m>g_1,\ldots,g_n</m> me a complete list of such elements. Since these elements all have relatively prime orders we must have that for <md>g=g_1\cdots g_n</md> that <md>|g| = |g_1|\cdots |g_n| = p_1^{r_1}\cdots p_n^{r_n} =N.</md></p>
-	  <p>By construction, the order of every element of <m>A</m> divides <m>N</m>, and since we have an explicit element <m>g</m> with order <m>N</m> we have that the exponent <m>e(G)=N</m> and the result follows.</p>
+	  <p>We finally construct the element that realizes the order. Consider the set of all orders of elements of <m>A</m>. For every prime divisor <m>p</m> of some order let <m>p^r</m> be the maximal <m>p</m>-power that divides the order of some element. By taking powers of elements we can ensure that for every such maximal prime power there is an element of <m>A</m> that has that prime power order. Let <m>g_1,\ldots,g_n</m> be a complete list of such elements. Since these elements all have relatively prime orders we must have that for <md>g=g_1\cdots g_n</md> that <md>|g| = |g_1|\cdots |g_n| = p_1^{r_1}\cdots p_n^{r_n} =N.</md></p>
+	  <p>By construction, the order of every element of <m>A</m> divides <m>N</m>, and since we have an explicit element <m>g</m> with order <m>N</m> we have that the exponent <m>e(A)=N</m> and the result follows.</p>
 	</proof>
       </proposition>
 
@@ -630,7 +630,7 @@
       </corollary>
       
       <p>
-	We can use this to prove the follwoing result
+	We can use this to prove the following result
       </p>
           <p>
       With each field <m>F</m> we have a multiplicative group of nonzero elements of <m>F</m> which we will denote by <m>F^*</m>.
@@ -655,10 +655,10 @@
 
       <proof>
         <p>
-          Let <m>G</m> be a finite subgroup of <m>F^\ast</m> of order <m>n</m> and suppose towards a contradiction that <m>G</m> was not cyclic. By <xref ref="abelian-cyclic-exponent"/> and <xref ref="abelian-product-order-lcm"/>, the exponent of <m>e(G)=k</m> must be strictly less the order <m>|G|=n</m>.
+          Let <m>G</m> be a finite subgroup of <m>F^\ast</m> of order <m>n</m> and suppose towards a contradiction that <m>G</m> was not cyclic. By <xref ref="abelian-cyclic-exponent"/> and <xref ref="abelian-product-order-lcm"/>, the exponent <m>e(G)=k</m> must be strictly less than the order <m>|G|=n</m>.
 	</p>
 	<p>
-	  Since <m>G</m> is a multiplicative supgroup of a field <m>F</m> the exponent gives rise to the polynomial equation <m>x^k-1</m> and we have that every element of <m>G\subset F</m> is a root of this polynimial, i.e. this polynomial has at least <m>|G|=n>k</m>. This leads to a contridadiction since <m>x^k-1</m> can have at most <m>k</m> roots.
+	  Since <m>G</m> is a multiplicative subgroup of a field <m>F</m>, the exponent gives rise to the polynomial equation <m>x^k-1</m> and we have that every element of <m>G\subset F</m> is a root of this polynomial, i.e. this polynomial has at least <m>n</m> roots, but <m>n>k</m>. This leads to a contradiction since <m>x^k-1</m> can have at most <m>k</m> roots.
 
 	  It follows that <m>G</m> must be cyclic.
 	</p>

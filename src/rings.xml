@@ -977,7 +977,7 @@
           consequently, <m>r' s' \in rs + I</m>.
 	</p>
 	<p>
-	    Addition can be similarly be shown to be well-defined. We will leave as an exercise the verification of the  associative law for multiplication and the distributive laws. These will follow from the definitions of a ring.
+	    Addition can similarly be shown to be well-defined. We will leave as an exercise the verification of the  associative law for multiplication and the distributive laws. These will follow from the definitions of a ring.
         </p>
       </proof>
     </theorem>
@@ -1039,14 +1039,14 @@
           Let <m>K = \ker \psi</m>. Our first task is to construct a surjective function <md>\eta:R/K \rightarrow \psi(R)</md>. We define <m>\eta</m> with following two-step process: given an arbitrary element <m>rK \in R/K</m>
 	  <ol>
 	    <li> we pick some <m>r'\in R</m> such that <m>\phi(r')=rK</m> or, equivalently, such that <m>r' \in rK</m>, then</li>
-	    <li> we set <m>\eta(rK) = \psi(r')</m></li>.
+	    <li> we set <m>\eta(rK) = \psi(r')</m>.</li>
 	  </ol>
 
 	  Although we have given a procedure to produce the image <m>\eta(r+K)</m>, it is not clear that this procedure gives a <em>well-defined</em> function. The issue is the first step: since <m>\phi</m> may not be injective, there may be multiple choices of pre-images of <m>\eta(r+K)</m>, which could in turn give different results for a fixed input. To see this does not happen, let <m>r',r''\in R</m> be two arbitrary <m>\phi</m>-preimages of <m>r+K</m>. Then there exists <m>k\in K</m> such that <m>r'=r''+k</m>, which gives
 	  <md>
 	    \psi(r') = \psi(r''+k) = \psi(r'')+\psi(k)=\psi(r'')+0=\psi(r''),
 	  </md>
-	  by definition of a homomorphism and the kernel. It follows that <m>\eta</m> defined this way is indeed a homomorphism. Since every element of <m>R</m> is contained in a <m>K</m>-coset, it follows that every element of <m>\psi(R)</m> is image of some some <m>rK\in R/K</m>.
+	  by definition of a homomorphism and the kernel. It follows that <m>\eta</m> defined this way is well-defined. Since every element of <m>R</m> is contained in a <m>K</m>-coset, it follows that every element of <m>\psi(R)</m> is the image of some <m>rK\in R/K</m>.
 	</p>
 
 	<p>
@@ -1064,10 +1064,10 @@
 	  An analogous calculation holds for multiplication as well, thus <m>\eta</m> is indeed a homomorphism.
 	</p>
 	<p>
-	  We finally show <m>\eta</m> is injective. Recall that the zero element of <m>R/K</m> is the coset <m>K = 0+K</m>. Every non-trivial element of the quotient is of the form <m>r+K</m> with <m>r\not\in K</m>. Suppose towards a contridiction that  <m>\eta</m> is not injective. Then there is some non-zero element <m>r+K</m> such that <m>\eta(r+K)=\psi(r)=0</m>, but this contradicts <m>r\not\in K = \ker \psi</m>. It follows that <m>\eta</m> is injective.  
+	  We finally show <m>\eta</m> is injective. Recall that the zero element of <m>R/K</m> is the coset <m>K = 0+K</m>. Every non-trivial element of the quotient is of the form <m>r+K</m> with <m>r\not\in K</m>. Suppose towards a contradiction that  <m>\eta</m> is not injective. Then there is some non-zero element <m>r+K</m> such that <m>\eta(r+K)=\psi(r)=0</m>, but this contradicts <m>r\not\in K = \ker \psi</m>. It follows that <m>\eta</m> is injective.
 	</p>
 	<p>
-	  We have thus shown that <m>\eta</m> is a bijective homomorphism, as required
+	  We have thus shown that <m>\eta</m> is a bijective homomorphism, as required.
 	</p>
       </proof>
     </theorem>

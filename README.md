@@ -30,11 +30,12 @@ version of the same information.
   Acting on Sets (moved here from Group Actions, see below). The Simplicity
   of A_n covers cycle decomposition, transpositions and the alternating
   group, and the full proof that A_n is simple for n >= 5.
-- Added a "Results Cited From Later Chapters" section to the Mathematical
-  Prerequisites appendix for citations that didn't fit naturally into the two
-  new chapters or elsewhere; as those chapters absorbed most of what it
-  originally held, only one entry now remains: the Fundamental Theorem of
-  Finite Abelian Groups.
+- Temporarily added a "Results Cited From Later Chapters" section to the
+  Mathematical Prerequisites appendix for citations that didn't yet fit
+  naturally into the two new chapters or elsewhere; as those chapters
+  absorbed everything it held, including a self-contained replacement for
+  its last entry, the Fundamental Theorem of Finite Abelian Groups, the
+  section was removed entirely.
 - Merged the original Sylow Theorems chapter into Group Actions, replacing
   its Burnside's Counting Theorem section. Group Actions' own Groups Acting
   on Sets section was later moved into the new Groups chapter, and what
