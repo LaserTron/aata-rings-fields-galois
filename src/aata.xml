@@ -32,7 +32,6 @@
     <xi:include href="./fields.xml" />                      <!-- Extension Fields -->
     <xi:include href="./finite.xml" />                      <!-- Finite Fields -->
     <xi:include href="./actions.xml" />                     <!-- Group Actions -->
-    <xi:include href="./sylow.xml" />                       <!-- Sylow Theorems -->
     <xi:include href="./galois.xml" />                      <!-- Galois Theory -->
     <xi:include href="./galois-applications.xml" />         <!-- Applications of Galois Theory -->
     <xi:include href="./backmatter.xml" />                  <!-- GFDL, Hints, Notation -->

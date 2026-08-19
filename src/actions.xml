@@ -473,689 +473,347 @@
     </corollary>
   </section>
 
-  <section xml:id="actions-section-burnsides-counting-theorem">
-    <title>Burnside's Counting Theorem</title>
+  <section xml:id="actions-section-sylow-theorems">
+    <title>The Sylow Theorems</title>
     <introduction>
       <p>
-        Suppose that we wish to color the vertices of a square with two different colors,
-        say black and white.
-        We might suspect that there would be <m>2^4=16</m> different colorings.
-        However, some of these colorings are equivalent.
-        If we color the first vertex black and the remaining vertices white,
-        it is the same as coloring the second vertex black and the remaining ones white since we could obtain the second coloring simply by rotating the square
-        <m>90^\circ</m> (<xref ref="actions-figure-coloring"/>).
+        We will use what we have learned about group actions to prove the Sylow Theorems.
+        Recall for a moment what it means for <m>G</m> to act on itself by conjugation and how conjugacy classes are distributed in the group according to the class equation,
+        discussed in <xref ref="actions"/>.
+        A group  <m>G</m> acts on itself by conjugation via the map <m>(g,x) \mapsto gxg^{-1}</m>.
+        Let <m>x_1, \ldots,
+        x_k</m> be representatives from each  of the distinct conjugacy classes of <m>G</m> that consist of more than one element.
+        Then the class equation can be written as
+        <md>
+          |G| = |Z(G)| + [G: C(x_1) ] + \cdots + [ G: C(x_k)]
+        </md>,
+        where <m>Z(G) = \{g \in G : gx = xg \text{ for all } x \in G\}</m> is the center of <m>G</m> and 
+        <m>C(x_i) = \{ g \in G : g x_i = x_i g \}</m> is the centralizer subgroup of <m>x_i</m>.
       </p>
-
-      <figure xml:id="actions-figure-coloring">
-        <caption>Equivalent colorings of square</caption>
-            <!-- Replaced figure with tikz figure - TWJ 6/28/2010 -->
-        <image width="60%" xml:id="actions-colorings-square">
-        	<description> Four squares with vertices labeled clockwise BWWW, WBWW, WWWB, and WWBW beginning in the upper left corner.</description>
-            <latex-image>
-                <xi:include href="tikz/actions-colorings-square.tex" parse="text"/>
-            </latex-image>
-        </image>
-
-      </figure>
 
       <p>
-        Burnside's Counting Theorem offers a method of computing the number of distinguishable ways in which something can be done.
-        In addition to its geometric applications,
-        the theorem has interesting applications to areas in switching theory and chemistry.
-        The proof of Burnside's Counting Theorem depends on the following lemma.
+        We begin our investigation of the Sylow Theorems by examining subgroups of order <m>p</m>,
+        where <m>p</m> is prime.
+        A group <m>G</m> is a <term><m>p</m>-group</term><idx><h>Group</h><h><m>p</m>-group</h></idx>
+        if every element in <m>G</m> has as its order a power of <m>p</m>,
+        where <m>p</m> is a prime number.
+        A subgroup of a group <m>G</m> is a
+        <term><m>p</m>-subgroup</term><idx><h>Subgroup<m>p</m>-subgroup</h></idx> if it is a <m>p</m>-group.
       </p>
 
-      <lemma xml:id="actions-lemma-gset">
+      <theorem xml:id="actions-theorem-cauchy">
+        <title>Cauchy</title>
+        <idx><h>Cauchy's Theorem</h></idx>
         <statement>
           <p>
-            Let <m>X</m> be a <m>G</m>-set and suppose that <m>x \sim y</m>.
-            Then <m>G_x</m> is isomorphic to <m>G_y</m>.
-            In particular, <m>|G_x| = |G_y|</m>.
+            Let <m>G</m> be a finite group and <m>p</m> a prime such that <m>p</m> divides the order of <m>G</m>.
+            Then <m>G</m> contains a subgroup of order <m>p</m>.
           </p>
         </statement>
 
         <proof>
           <p>
-            Let <m>G</m> act on <m>X</m> by <m>(g,x) \mapsto g \cdot x</m>.
-            Since <m>x \sim y</m>,
-            there exists a <m>g \in G</m> such that <m>g \cdot x=y</m>.
-            Let <m>a \in G_x</m>.
-            Since
+            We will use induction on the order of <m>G</m>.
+            If <m>|G|=p</m>,
+            then clearly <m>G</m> itself is the required subgroup.
+            We now assume that every group of order <m>k</m>,
+            where <m>p \leq k \lt n</m> and <m>p</m> divides <m>k</m>,
+            has an element of order <m>p</m>.
+            Assume that <m>|G|= n</m> and
+            <m>p \mid n</m> and consider the class equation of <m>G</m>:
             <md>
-              gag^{-1} \cdot y = ga \cdot g^{-1}y = ga \cdot x = g \cdot x = y
-            </md>,
-            we can define a map <m>\phi: G_x \rightarrow G_y</m> by <m>\phi(a) = gag^{-1}</m>.
-            The map <m>\phi</m> is a homomorphism since
-            <md>
-              \phi(ab) = gabg^{-1} = gag^{-1} gbg^{-1} = \phi(a) \phi(b)
+              |G| = |Z(G)| + [G: C(x_1) ] + \cdots + [ G: C(x_k)]
             </md>.
-            Suppose that <m>\phi(a) = \phi(b)</m>.
-            Then <m>gag^{-1}= gbg^{-1}</m> or <m>a=b</m>;
-            hence, the map is injective.
-            To show that <m>\phi</m> is onto,
-            let <m>b</m> be in <m>G_y</m>;
-            then <m>g^{-1}bg</m> is in <m>G_x</m> since
-            <md>
-              g^{-1}bg \cdot x = g^{-1}b \cdot gx = g^{-1}b \cdot y = g^{-1} \cdot y = x;
-            </md>
-            and <m>\phi(g^{-1}bg ) = b</m>.
+            We have two cases.
           </p>
+          <case>
+            <title>Case 1</title>
+            <p>
+              Suppose the order of one of the centralizer subgroups,
+              <m>C(x_i)</m>,
+              is divisible by <m>p</m> for some <m>i</m>, <m>i = 1, \ldots, k</m>.
+              In this case, by our induction hypothesis, we are done.
+              Since <m>C(x_i)</m> is a proper subgroup of <m>G</m> and <m>p</m> divides <m>|C(x_i)|</m>,
+              <m>C(x_i)</m> must contain an element of order <m>p</m>.
+              Hence, <m>G</m> must contain an element of order <m>p</m>.
+            </p>
+          </case>
+          <case>
+            <title>Case 2</title>
+            <p>
+              Suppose the order of no centralizer subgroup is divisible by <m>p</m>.
+              Then <m>p</m> divides <m>[G:C(x_i)]</m>,
+              the order of each conjugacy class in the class equation;
+              hence, <m>p</m> must divide the center of <m>G</m>, <m>Z(G)</m>.
+              Since <m>Z(G)</m> is abelian,
+              it must have a subgroup of order <m>p</m> by the Fundamental Theorem of Finite Abelian Groups.
+              Therefore, the center of <m>G</m> contains an element of order <m>p</m>.
+            </p>
+          </case>
         </proof>
-      </lemma>
-            <!-- % Notation error pointed out by S. Engle corrected. -->
-            <!-- % TWJ 11/20/2011 -->
-      <theorem>
-        <title>Burnside</title>
-        <idx>
-        <h>Burnside's Counting Theorem</h>
-        </idx>
+      </theorem>
+
+      <corollary>
         <statement>
           <p>
-            Let <m>G</m> be a  finite group acting on a set <m>X</m> and let <m>k</m> denote the number of orbits of <m>X</m>.
-            Then
-            <md>
-              k = \frac{1}{|G|} \sum_{g \in G} |X_g|
-            </md>.
+            Let <m>G</m> be a finite group.
+            Then <m>G</m> is a <m>p</m>-group if and only if <m>|G| = p^n</m>.
+          </p>
+        </statement>
+      </corollary>
+
+      <example xml:id="actions-example-a5-subgroups">
+        <p>
+          Let us consider the group <m>A_5</m>.
+          We know that <m>|A_5| = 60 = 2^2 \cdot 3 \cdot 5</m>.
+          By Cauchy's Theorem,
+          we are guaranteed that <m>A_5</m> has subgroups of orders <m>2</m>,
+          <m>3</m> and <m>5</m>.
+          The Sylow Theorems will give us even more information about the possible subgroups of <m>A_5</m>.
+        </p>
+      </example>
+
+      <p>
+        We are now ready to state and prove the first of the Sylow Theorems.
+        The proof is very similar to the proof of Cauchy's Theorem.
+      </p>
+
+      <theorem>
+        <title>First Sylow Theorem</title>
+        <statement>
+          <p>
+            Let <m>G</m> be a finite group and <m>p</m> a prime such that <m>p^r</m> divides <m>|G|</m>.
+            Then <m>G</m> contains a subgroup of order <m>p^r</m>.
           </p>
         </statement>
 
         <proof>
           <p>
-            We look at all the fixed points <m>x</m> of all the elements in <m>g \in G</m>;
-            that is, we look at all <m>g</m>'s and all <m>x</m>'s such that <m>gx =x</m>.
-            If viewed in terms of fixed point sets,
-            the number of all <m>g</m>'s fixing <m>x</m>'s is
+            We induct on the order of <m>G</m> once again.
+            If <m>|G| = p</m>, then we are done.
+            Now suppose that the order of <m>G</m> is <m>n</m> with <m>n \gt p</m> and that the theorem is true for all groups of order less than <m>n</m>,
+            where <m>p</m> divides <m>n</m>.
+            We shall apply the class equation once again:
             <md>
-              \sum_{g \in G} |X_g|
+              |G| = |Z(G)| + [G: C(x_1) ] + \cdots + [ G: C(x_k)]
             </md>.
-            However, if viewed in terms of the stabilizer subgroups,
-            this number is
-            <md>
-              \sum_{x \in X} |G_x|;
-            </md>
-            hence, <m>\sum_{g \in G} |X_g| = \sum_{x \in X} |G_x|</m>.
-            By <xref ref="actions-lemma-gset"/>,
-            <md>
-              \sum_{y \in {\mathcal O}_x} |G_y|  =  | {\mathcal O}_x| \cdot |G_x|
-            </md>.
-            By <xref ref="actions-theorem-orbit"/> and Lagrange's Theorem,
-            this expression is equal  to <m>|G|</m>.
-            Summing over all of the <m>k</m> distinct orbits, we conclude that
-            <md>
-              \sum_{g \in G} |X_g| = \sum_{x \in X} |G_x| = k \cdot |G|
-            </md>.
+            First suppose that <m>p</m> does not divide <m>[G:C(x_i)]</m> for some <m>i</m>.
+            Then <m>p^r \mid |C(x_i)|</m>,
+            since <m>p^r</m> divides <m>|G| = |C(x_i)| \cdot [G:C(x_i)]</m>.
+            Now we can apply the induction hypothesis to <m>C(x_i)</m>.
+          </p>
+
+          <p>
+            Hence, we may assume that <m>p</m> divides <m>[G:C(x_i)]</m> for all <m>i</m>.
+            Since <m>p</m> divides <m>|G|</m>,
+            the class equation says that <m>p</m> must divide <m>|Z(G)|</m>;
+            hence, by Cauchy's Theorem,
+            <m>Z(G)</m> has an element of order <m>p</m>, say <m>g</m>.
+            Let <m>N</m> be the group generated by <m>g</m>.
+            Clearly, <m>N</m> is a normal subgroup of <m>Z(G)</m> since <m>Z(G)</m> is abelian;
+            therefore, <m>N</m> is normal in <m>G</m> since every element in <m>Z(G)</m> commutes with every element in <m>G</m>.
+            Now consider the factor group <m>G/N</m> of order <m>|G|/p</m>.
+            By the induction hypothesis,
+            <m>G/N</m> contains a subgroup <m>H</m> of order <m>p^{r- 1}</m>.
+            The inverse image of <m>H</m> under the canonical homomorphism
+            <m>\phi : G \rightarrow G/N</m> is a subgroup of order <m>p^r</m> in <m>G</m>.
           </p>
         </proof>
       </theorem>
 
-      <example xml:id="actions-example-burnside">
-        <p>
-          Let <m>X = \{1, 2, 3, 4, 5 \}</m> and suppose that <m>G</m> is the permutation group <m>G= \{(1), (1  \, 3), (1  \, 3)(2  \, 5), (2  \, 5) \}</m>.
-          The orbits of <m>X</m> are <m>\{1, 3\}</m>,
-          <m>\{2, 5\}</m>, and <m>\{4\}</m>.
-          The fixed point sets are
-          <md>
-            <mrow>X_{(1)} &amp; =  X</mrow>
-            <mrow>X_{(1 \, 3)} &amp; =  \{2, 4, 5 \}</mrow>
-            <mrow>X_{(1  \, 3)(2  \, 5)} &amp; =  \{4\}</mrow>
-            <mrow>X_{(2 \,  5)} &amp; =  \{1, 3, 4 \}</mrow>
-          </md>.
-          Burnside's Theorem says that
-          <md>
-            k = \frac{1}{|G|} \sum_{g \in G} |X_g| = \frac{1}{4}(5 + 3 + 1 + 3) = 3
-          </md>.
-        </p>
-      </example>
-    </introduction>
-
-    <subsection xml:id="actions-subsection-geometric-example">
-      <title>A Geometric Example</title>
       <p>
-        Before we apply Burnside's Theorem to switching-theory problems,
-        let us examine the number of ways in which the vertices of a square can be colored black or white.
-        Notice that we can sometimes obtain equivalent colorings by simply applying a rigid motion to the square.
-        For instance, as we have pointed out,
-        if we color one of the vertices black and the remaining three white,
-        it does not matter which vertex was colored black since a rotation will give an equivalent coloring.
+        A <term>Sylow <m>p</m>-subgroup</term><idx><h>Subgroup</h><h>Sylow <m>p</m>-subgroup</h></idx><idx><h>Sylow <m>p</m>-subgroup</h></idx>
+        <m>P</m> of a group <m>G</m> is a maximal <m>p</m>-subgroup of <m>G</m>.
+        To prove the other two Sylow Theorems,
+        we need to consider conjugate subgroups as opposed to conjugate elements in a group.
+        For a group <m>G</m>,
+        let <m>{\mathcal S}</m> be the collection of all subgroups of <m>G</m>.
+        For any subgroup <m>H</m>, <m>{\mathcal S}</m> is a <m>H</m>-set,
+        where  <m>H</m> acts on <m>{\mathcal S}</m> by conjugation.
+        That is, we have an action
+        <md>
+          H \times {\mathcal S} \rightarrow {\mathcal S}
+        </md>
+        defined by
+        <md>
+          h \cdot K \mapsto hKh^{-1}
+        </md>
+        for <m>K</m> in <m>{\mathcal S}</m>.
       </p>
 
       <p>
-        The  symmetry group of a square,
-        <m>D_4</m>, is given by the following permutations:
+        The set
+
+        <notation>
+          <usage><m>N(H)</m></usage>
+          <description>normalizer of s subgroup <m>H</m></description>
+        </notation>
+
         <md>
-          <mrow>&amp;(1)    &amp; &amp;(1 \, 3)     &amp; &amp; (2 \, 4)     &amp; &amp; (1 \, 4 \, 3 \, 2)</mrow>
-          <mrow>&amp;(1 \, 2 \, 3 \, 4) &amp; &amp;(1 \, 2)(3 \, 4) &amp; &amp; (1 \, 4)(2 \, 3) &amp; &amp; (1 \, 3)(2 \, 4)</mrow>
+          N(H) = \{  g \in G : g H g^{-1} = H\}
         </md>
-        The group <m>G</m> acts on the set of vertices <m>\{ 1, 2, 3, 4\}</m> in the usual manner.
-        We can describe the different colorings by mappings from <m>X</m> into
-        <m>Y = \{ B, W \}</m> where <m>B</m> and <m>W</m> represent the colors black and white,
-        respectively.
-        Each map <m>f : X \rightarrow Y</m> describes a way to color the corners of the square.
-        Every <m>\sigma \in D_4</m> induces a permutation
-        <m>\widetilde{ \sigma }</m> of the possible colorings given by
-        <m>\widetilde{\sigma}(f) = f \circ \sigma</m> for <m>f : X \rightarrow Y</m>.
-        For example, suppose that <m>f</m> is defined by
-        <md>
-          <mrow>f(1) &amp; =  B</mrow>
-          <mrow>f(2) &amp; =  W</mrow>
-          <mrow>f(3) &amp; =  W</mrow>
-          <mrow>f(4) &amp; =  W</mrow>
-        </md>
-        and <m>\sigma = (1 2)(3 4)</m>.
-        Then <m>\widetilde{\sigma}(f) = f \circ \sigma</m> sends vertex <m>2</m> to <m>B</m> and the remaining vertices to <m>W</m>.
-        The set of all such <m>\widetilde{\sigma}</m> is a permutation group
-        <m>\widetilde{G}</m> on the set of possible colorings.
-        Let <m>\widetilde{X}</m> denote the set of all possible colorings;
-        that is, <m>\widetilde{X}</m> is the set of all possible maps from <m>X</m> to <m>Y</m>.
-        Now we must compute the number of <m>\widetilde{G}</m>-equivalence classes.
-
-        <ol>
-          <li>
-            <p>
-              <m>\widetilde{X}_{(1)} = \widetilde{X}</m> since the identity fixes every possible coloring. <m>|\widetilde{X}| = 2^4 =~16</m>.
-            </p>
-          </li>
-
-          <li>
-            <p>
-              <m>\widetilde{X}_{(1 \,  2  \, 3  \, 4)}</m> consists of all
-              <m>f \in \widetilde{X}</m> such that <m>f</m> is unchanged by the permutation <m>(1 \, 2 \, 3  \, 4)</m>.
-              In this case <m>f(1) = f(2) = f(3) = f(4)</m>,
-              so that all values of <m>f</m> must be the same;
-              that is, either <m>f(x)= B</m> or <m>f(x)= W</m> for every vertex <m>x</m> of the square.
-              So <m>|\widetilde{X}_{(1  \, 2 \,  3 \, 4)}| = 2</m>.
-            </p>
-          </li>
-
-          <li>
-            <p>
-              <m>|\widetilde{X}_{(1 \,  4  \, 3  \, 2)}| = 2</m>.
-            </p>
-          </li>
-
-          <li>
-            <p>
-              For <m>\widetilde{X}_{(1 \, 3)(2  \, 4)}</m>,
-              <m>f(1) = f(3)</m> and <m>f(2) = f(4)</m>.
-              Thus, <m>|\widetilde{X}_{(1 \, 3)(2 \, 4)}| = 2^2 = 4</m>.
-            </p>
-          </li>
-
-          <li>
-            <p>
-              <m>|\widetilde{X}_{(1 \,  2)(3 \, 4)}| = 4</m>.
-            </p>
-          </li>
-
-          <li>
-            <p>
-              <m>|\widetilde{X}_{(1  \, 4)(2  \, 3)}| = 4</m>.
-            </p>
-          </li>
-
-          <li>
-            <p>
-              For <m>\widetilde{X}_{(1  \, 3 )}</m>,
-              <m>f(1) = f(3)</m> and the other corners can be of any color;
-              hence, <m>|\widetilde{X}_{(1  \, 3)}| = 2^3 = 8</m>.
-            </p>
-          </li>
-
-          <li>
-            <p>
-              <m>|\widetilde{X}_{(2  \, 4)}| = 8</m>.
-            </p>
-          </li>
-        </ol>
-
-        By Burnside's Theorem, we can conclude that there are exactly
-        <md>
-          \frac{1}{8} ( 2^4 + 2^1 + 2^2 + 2^1  + 2^2 + 2^2 +2^3 + 2^3) = 6
-        </md>
-        ways to color the vertices of the square.
+        is a subgroup of <m>G</m> called the the
+        <term>normalizer</term><idx><h>Subgroup</h><h>normalizer of</h></idx><idx><h>Normalizer</h></idx>
+        of <m>H</m> in <m>G</m>.
+        Notice that <m>H</m> is a normal subgroup of <m>N(H)</m>.
+        In fact, <m>N(H)</m> is the largest subgroup of <m>G</m> in which <m>H</m> is normal.
       </p>
 
-      <proposition xml:id="actions-proposition-action-function">
+      <lemma xml:id="actions-lemma-p-order">
         <statement>
           <p>
-            Let <m>G</m> be a permutation group of <m>X</m> and
-            <m>\widetilde{X}</m> the set of functions from <m>X</m> to <m>Y</m>.
-            Then <m>G</m> induces a group
-            <m>\widetilde{G}</m> that permutes the elements of <m>\widetilde{X}</m>,
-            where <m>\widetilde{\sigma} \in \widetilde{G}</m> is defined by <m>\widetilde{\sigma}(f) = f \circ \sigma</m> for
-            <m>\sigma \in G</m> and <m>f \in \widetilde{X}</m>.
-            Furthermore,
-            if <m>n</m> is the number of cycles in the cycle decomposition of <m>\sigma</m>,
-            then <m>|\widetilde{X}_{\sigma}| = |Y|^n</m>.
+            Let <m>P</m> be a Sylow <m>p</m>-subgroup of a finite group <m>G</m> and let <m>x</m> have as its order a power of <m>p</m>.
+            If <m>x^{-1} P x = P</m>, then <m>x \in P</m>.
+          </p>
+        </statement>
+            <!-- typo corrected.  Suggested by L. Franklin. -->
+            <!-- TWJ - 12/19/2011 -->
+        <proof>
+          <p>
+            Certainly <m>x \in N(P)</m>, and the cyclic subgroup,
+            <m>\langle xP \rangle \subset N(P)/P</m>,
+            has as its order a power of <m>p</m>.
+            By the Correspondence Theorem there exists a subgroup <m>H</m> of <m>N(P)</m> containing <m>P</m> such that <m>H/P = \langle xP \rangle</m>.
+            Since <m>|H| = |P| \cdot |\langle xP \rangle|</m>,
+            the order of <m>H</m> must be a power of <m>p</m>.
+            However, <m>P</m> is a Sylow <m>p</m>-subgroup contained in <m>H</m>.
+            Since the order of <m>P</m> is the largest power of <m>p</m> dividing <m>|G|</m>,
+            <m>H=P</m>.
+            Therefore, <m>H/P</m> is the trivial subgroup and <m>xP = P</m>,
+            or <m>x \in P</m>.
+          </p>
+        </proof>
+      </lemma>
+
+      <lemma xml:id="actions-lemma-distinct-conjugates">
+        <statement>
+          <p>
+            Let <m>H</m> and <m>K</m> be subgroups of <m>G</m>.
+            The number of distinct <m>H</m>-conjugates of <m>K</m> is <m>[H:N(K) \cap H]</m>.
           </p>
         </statement>
 
         <proof>
           <p>
-            Let <m>\sigma \in G</m> and <m>f \in  \widetilde{X}</m>.
-            Since <m>\sigma</m> permutes the elements of <m>X</m>, <m>f \circ \sigma</m> must also be in <m>\widetilde{X}</m>.
-            Suppose that <m>g</m> is another function from <m>X</m> to <m>Y</m> such that <m>\widetilde{\sigma}(f) = \widetilde{\sigma}(g)</m>.
-            Then for each <m>x \in X</m>,
+            We define a bijection between the conjugacy classes of <m>K</m> and the right cosets of
+            <m>N(K) \cap H</m> by <m>h^{-1}Kh \mapsto (N(K) \cap H)h</m>.
+            To show that this map is a bijection,
+            let <m>h_1, h_2 \in H</m> and suppose that <m>(N(K) \cap H)h_1 = (N(K) \cap H)h_2</m>.
+            Then <m>h_2 h_1^{-1} \in N(K)</m>.
+            Therefore, <m>K = h_2 h_1^{-1} K h_1 h_2^{-1}</m> or <m>h_1^{-1} K h_1 = h_2^{-1} K h_2</m>,
+            and the map is an injection.
+            It is easy to see that this map is surjective;
+            hence, we have a one-to-one and onto map between the <m>H</m>-conjugates of <m>K</m> and the right cosets of <m>N(K) \cap H</m> in <m>H</m>.
+          </p>
+        </proof>
+      </lemma>
+
+      <theorem xml:id="actions-theorem-second-sylow">
+        <title>Second Sylow Theorem</title>
+        <statement>
+          <p>
+            Let <m>G</m> be a finite group and <m>p</m> a prime dividing <m>|G|</m>.
+            Then all Sylow <m>p</m>-subgroups of <m>G</m> are conjugate.
+            That is, if <m>P_1</m> and <m>P_2</m> are two Sylow <m>p</m>-subgroups,
+            there exists a <m>g \in G</m> such that <m>g P_1 g^{-1} = P_2</m>.
+          </p>
+        </statement>
+
+        <proof>
+          <p>
+            Let <m>P</m> be a Sylow <m>p</m>-subgroup of <m>G</m> and suppose that <m>|G|=p^r m</m> with <m>|P|=p^r</m>.
+            Let
             <md>
-              f( \sigma(x )) = \widetilde{\sigma}(f)(x) = \widetilde{\sigma}(g)(x) = g( \sigma(x ))
+              {\mathcal S} = \{ P = P_1, P_2, \ldots, P_k \}
+            </md>
+            consist of the distinct conjugates of <m>P</m> in <m>G</m>.
+            By <xref ref="actions-lemma-distinct-conjugates"/>, <m>k = [G: N(P)]</m>.
+            Notice that
+            <md>
+              |G|= p^r m = |N(P)| \cdot [G: N(P)]= |N(P)| \cdot k
             </md>.
-            Since <m>\sigma</m> is a permutation of <m>X</m>,
-            every element <m>x'</m> in <m>X</m> is the image of some <m>x</m> in <m>X</m> under <m>\sigma</m>;
-            hence, <m>f</m> and <m>g</m> agree on all elements of <m>X</m>.
-            Therefore, <m>f=g</m> and <m>\widetilde{\sigma}</m> is injective.
-            The map <m>\sigma \mapsto \widetilde{\sigma}</m> is onto,
-            since the two sets are the same size.
+            Since <m>p^r</m> divides <m>|N(P)|</m>,
+            <m>p</m> cannot divide <m>k</m>.
           </p>
 
           <p>
-            Suppose that <m>\sigma</m> is a permutation of <m>X</m> with cycle decomposition <m>\sigma = \sigma_1 \sigma_2 \cdots \sigma_n</m>.
-            Any <m>f</m> in <m>{\widetilde{X}}_{\sigma}</m> must have the same value on each cycle of <m>\sigma</m>.
-            Since there are <m>n</m> cycles and <m>|Y|</m> possible values for each cycle,
-            <m>|{\widetilde{X}}_{\sigma}| = |Y|^n</m>.
+            Given any other Sylow <m>p</m>-subgroup <m>Q</m>,
+            we must show that <m>Q \in {\mathcal S}</m>.
+            Consider the <m>Q</m>-conjugacy classes of each <m>P_i</m>.
+            Clearly, these conjugacy classes partition <m>{\mathcal S}</m>.
+            The size of the partition containing <m>P_i</m> is
+            <m>[Q :N(P_i) \cap Q]</m> by <xref ref="actions-lemma-distinct-conjugates"/>,
+            and Lagrange's Theorem tells us that <m>|Q| = [Q :N(P_i) \cap Q] |N(P_i) \cap Q|</m>.
+            Thus, <m>[Q :N(P_i) \cap Q]</m> must be a divisor of <m>|Q|= p^r</m>.
+            Hence, the number of conjugates in every equivalence class of the partition is a power of <m>p</m>.
+            However, since <m>p</m> does not divide <m>k</m>,
+            one of these equivalence classes must contain only a single Sylow <m>p</m>-subgroup,
+            say <m>P_j</m>.
+            In this case, <m>x^{-1} P_j x = P_j</m> for all <m>x \in Q</m>.
+            By <xref ref="actions-lemma-p-order"/>, <m>P_j = Q</m>.
           </p>
         </proof>
-      </proposition>
+      </theorem>
 
-      <example xml:id="actions-example-burnside-x7">
-        <p>
-          Let <m>X = \{1, 2, \ldots, 7\}</m> and suppose that <m>Y = \{ A, B, C \}</m>.
-          If <m>g</m> is the permutation of <m>X</m> given by <m>(1 \,  3)(2  \, 4  \, 5) = (1 \,  3)(2 \,  4  \, 5)(6)(7)</m>,
-          then <m>n = 4</m>.
-          Any <m>f \in \widetilde{X}_g</m> must have the same value on each cycle in <m>g</m>.
-          There are <m>|Y|=3</m> such choices for any value,
-          so <m>|\widetilde{X}_g| = 3^4 = 81</m>.
-        </p>
-      </example>
-            <!-- Label problem fixed.  Suggested by L. Franklin.  TWJ 12/8/2011 -->
-      <example xml:id="actions-example-color-square">
-        <p>
-          Suppose that we wish to color the vertices of a square using four different colors.
-          By <xref ref="actions-proposition-action-function"/>, we can immediately decide that there are
-          <md>
-            \frac{1}{8} (4^4 + 4^1 + 4^2 + 4^1 + 4^2 + 4^ 2 + 4^3 + 4^3) = 55
-          </md>
-          possible ways.
-        </p>
-      </example>
-    </subsection>
+      <theorem xml:id="actions-theorem-third-sylow">
+        <title>Third Sylow Theorem</title>
+        <statement>
+          <p>
+            Let <m>G</m> be a finite group and let <m>p</m> be a prime dividing the order of <m>G</m>.
+            Then the number of Sylow <m>p</m>-subgroups is congruent to
+            <m>1 \pmod{p}</m> and divides <m>|G|</m>.
+          </p>
+        </statement>
 
-    <subsection xml:id="actions-subsection-switching-functions">
-      <title>Switching Functions</title>
-      <p>
-        In switching theory we are concerned with the design of electronic circuits with binary inputs and outputs.
-        The simplest of these circuits is a switching function that has <m>n</m> inputs and a single output (<xref ref="actions-figure-switching-n-variables"/>).
-        Large electronic circuits can often be constructed by combining smaller modules of this kind.
-        The inherent problem here is that even for a simple circuit a large number of different switching functions can be constructed.
-        With only four inputs and a single output,
-        we can construct <m>65{,}536</m> different switching functions.
-        However, we can often replace one switching function with another merely by permuting the input leads to the circuit (<xref ref="actions-figure-switching-two-variables"/>).
-      </p>
+        <proof>
+          <p>
+            Let <m>P</m> be a Sylow <m>p</m>-subgroup acting on the set of Sylow <m>p</m>-subgroups,
+            <md>
+              {\mathcal S} = \{ P = P_1, P_2, \ldots, P_k \}
+            </md>,
+            by conjugation.
+            From the proof of the Second Sylow Theorem,
+            the only <m>P</m>-conjugate of <m>P</m> is itself and the order of the other <m>P</m>-conjugacy classes is a power of <m>p</m>.
+            Each <m>P</m>-conjugacy class contributes a positive power of <m>p</m> toward
+            <m>|{\mathcal S}|</m> except the equivalence class  <m>\{ P \}</m>.
+            Since <m>|{\mathcal S}|</m> is the sum of positive powers of <m>p</m> and <m>1</m>,
+            <m>|{\mathcal S}| \equiv 1 \pmod{p}</m>.
+          </p>
 
-      <figure xml:id="actions-figure-switching-n-variables">
-        <caption>A switching function of <m>n</m> variables</caption>
-            <!-- Replaced figure with tikz figure - TWJ 6/28/2010 -->
-        <image width="80%" xml:id="actions-switching-function">
-        	<description>A function, f, represented by a box with inputs, x1, x2, ..., xn, on the left, and an output f(x1, x2, ..., xn) on the right.</description>
-            <latex-image>
-                <xi:include href="tikz/actions-switching-function.tex" parse="text"/>
-            </latex-image>
-        </image>
-
-      </figure>
-
-      <p>
-        We define a <term>switching</term><idx><h>Function</h><h>switching</h></idx><idx><h>Switching function</h></idx>
-        or <term>Boolean function</term><idx><h>Boolean function</h></idx><idx><h>Function</h><h>Boolean</h></idx>
-        of <m>n</m> variables to be a function from
-        <m>{\mathbb Z}_2^n</m> to <m>{\mathbb Z}_2</m>.
-        Since any switching function can have two possible values for each binary <m>n</m>-tuple and there are <m>2^n</m> binary <m>n</m>-tuples,
-        <m>2^{2^n}</m> switching functions are possible for <m>n</m> variables.
-        In general, allowing permutations of the inputs greatly reduces the number of different kinds of modules that are needed to build a large circuit.
-      </p>
-
-<!--
-      <figure xml:id="actions-figure-switching-two-variables">
-        <caption>Switching functions of two variables</caption>
-        <image xml:id="actions-switching-two-variables">
-        	<description>Two functions, f, represented by rectangle. The function on the left is represented by a rectangle that has inputs a and b on the left and output f(a, b).  The function on the right is represented by a rectangle that has inputs a and b with leads switched on the left and an output f(b, a) on the right.</description>
-            <latex-image>
-                <xi:include href="tikz/actions-switching-two-variables.tex" parse="text"/>
-            </latex-image>
-        </image>
-
-      </figure>
--->
-
-
-
-     <figure xml:id="actions-figure-switching-two-variables">
-        <caption>Switching functions in two variables</caption>
-        <sidebyside widths="35% 50%" margins="auto" valign="middle">
-          <image xml:id="actions-switching-two-variables-a">
-            <description>The function on the left is represented by a rectangle that has inputs a and b on the left and output f(a, b).</description>
-              <latex-image>
-                  <xi:include href="tikz/actions-switching-two-variables-a.tex" parse="text"/>
-              </latex-image>
-          </image>
-
-
-          <image xml:id="actions-switching-two-variables-b">
-            <description>The function on the right is represented by a rectangle that has inputs a and b with leads switched on the left and an output f(b, a) on the right.</description>
-              <latex-image>
-                  <xi:include href="tikz/actions-switching-two-variables-b.tex" parse="text"/>
-              </latex-image>
-          </image>
-        </sidebyside>
-      </figure>
-
-
-      <p>
-        The possible switching functions  with two input variables <m>a</m> and <m>b</m> are listed in <xref ref="actions-table-switching-2-variables"/>.
-        Two switching functions <m>f</m> and <m>g</m> are equivalent if <m>g</m> can be obtained from <m>f</m> by a permutation of the input variables.
-        For example, <m>g(a, b, c) = f(b, c, a)</m>.
-        In this  case <m>g \sim f</m> via the permutation <m>(a,c,b)</m>.
-        In the case of switching functions of two variables,
-        the permutation <m>(a,b)</m> reduces 16 possible switching functions to 12 equivalent functions since
-        <md>
-          <mrow>f_2 &amp; \sim  f_4</mrow>
-          <mrow>f_3 &amp; \sim  f_5</mrow>
-          <mrow>f_{10} &amp; \sim f_{12}</mrow>
-          <mrow>f_{11} &amp; \sim f_{13}</mrow>
-        </md>.
-      </p>
-
-      <table xml:id="actions-table-switching-2-variables">
-        <title>Switching functions in two variables</title>
-        <tabular halign="center" top="medium" left="medium">
-          <col/>
-          <col right="medium"/>
-          <col/>
-          <col/>
-          <col/>
-          <col/>
-          <col/>
-          <col/>
-          <col/>
-          <col right="medium"/>
-          <row>
-            <cell colspan="2">Inputs</cell>
-            <cell colspan="8">Outputs</cell>
-          </row>
-          <row bottom="medium">
-            <cell/>
-            <cell/>
-            <cell><m>f_0</m></cell>
-            <cell><m>f_1</m></cell>
-            <cell><m>f_2</m></cell>
-            <cell><m>f_3</m></cell>
-            <cell><m>f_4</m></cell>
-            <cell><m>f_5</m></cell>
-            <cell><m>f_6</m></cell>
-            <cell><m>f_7</m></cell>
-          </row>
-          <row>
-            <cell><m>0</m></cell>
-            <cell><m>0</m></cell>
-            <cell><m>0</m></cell>
-            <cell><m>0</m></cell>
-            <cell><m>0</m></cell>
-            <cell><m>0</m></cell>
-            <cell><m>0</m></cell>
-            <cell><m>0</m></cell>
-            <cell><m>0</m></cell>
-            <cell><m>0</m></cell>
-          </row>
-          <row>
-            <cell><m>0</m></cell>
-            <cell><m>1</m></cell>
-            <cell><m>0</m></cell>
-            <cell><m>0</m></cell>
-            <cell><m>0</m></cell>
-            <cell><m>0</m></cell>
-            <cell><m>1</m></cell>
-            <cell><m>1</m></cell>
-            <cell><m>1</m></cell>
-            <cell><m>1</m></cell>
-          </row>
-          <row>
-            <cell><m>1</m></cell>
-            <cell><m>0</m></cell>
-            <cell><m>0</m></cell>
-            <cell><m>0</m></cell>
-            <cell><m>1</m></cell>
-            <cell><m>1</m></cell>
-            <cell><m>0</m></cell>
-            <cell><m>0</m></cell>
-            <cell><m>1</m></cell>
-            <cell><m>1</m></cell>
-          </row>
-          <row bottom="medium">
-            <cell><m>1</m></cell>
-            <cell><m>1</m></cell>
-            <cell><m>0</m></cell>
-            <cell><m>1</m></cell>
-            <cell><m>0</m></cell>
-            <cell><m>1</m></cell>
-            <cell><m>0</m></cell>
-            <cell><m>1</m></cell>
-            <cell><m>0</m></cell>
-            <cell><m>1</m></cell>
-          </row>
-          <row>
-            <cell colspan="2">Inputs</cell>
-            <cell colspan="8">Outputs</cell>
-          </row>
-          <row bottom="medium">
-            <cell/>
-            <cell/>
-            <cell><m>f_8</m></cell>
-            <cell><m>f_9</m></cell>
-            <cell><m>f_{10}</m></cell>
-            <cell><m>f_{11}</m></cell>
-            <cell><m>f_{12}</m></cell>
-            <cell><m>f_{13}</m></cell>
-            <cell><m>f_{14}</m></cell>
-            <cell><m>f_{15}</m></cell>
-          </row>
-          <row>
-            <cell><m>0</m></cell>
-            <cell><m>0</m></cell>
-            <cell><m>1</m></cell>
-            <cell><m>1</m></cell>
-            <cell><m>1</m></cell>
-            <cell><m>1</m></cell>
-            <cell><m>1</m></cell>
-            <cell><m>1</m></cell>
-            <cell><m>1</m></cell>
-            <cell><m>1</m></cell>
-          </row>
-          <row>
-            <cell><m>0</m></cell>
-            <cell><m>1</m></cell>
-            <cell><m>0</m></cell>
-            <cell><m>0</m></cell>
-            <cell><m>0</m></cell>
-            <cell><m>0</m></cell>
-            <cell><m>1</m></cell>
-            <cell><m>1</m></cell>
-            <cell><m>1</m></cell>
-            <cell><m>1</m></cell>
-          </row>
-          <row>
-            <cell><m>1</m></cell>
-            <cell><m>0</m></cell>
-            <cell><m>0</m></cell>
-            <cell><m>0</m></cell>
-            <cell><m>1</m></cell>
-            <cell><m>1</m></cell>
-            <cell><m>0</m></cell>
-            <cell><m>0</m></cell>
-            <cell><m>1</m></cell>
-            <cell><m>1</m></cell>
-          </row>
-          <row bottom="medium">
-            <cell><m>1</m></cell>
-            <cell><m>1</m></cell>
-            <cell><m>0</m></cell>
-            <cell><m>1</m></cell>
-            <cell><m>0</m></cell>
-            <cell><m>1</m></cell>
-            <cell><m>0</m></cell>
-            <cell><m>1</m></cell>
-            <cell><m>0</m></cell>
-            <cell><m>1</m></cell>
-          </row>
-        </tabular>
-
-      </table>
-
-      <p>
-        For three input variables there are
-        <m>2^{2^3} = 256</m> possible switching functions;
-        in the case of four variables there are <m>2^{2^4} =65{,}536</m>.
-        The number of equivalence classes is too large to reasonably calculate directly.
-        It is necessary to employ Burnside's Theorem.
-      </p>
-
-      <p>
-        Consider a switching function with three possible inputs,
-        <m>a</m>, <m>b</m>, and <m>c</m>.
-        As we have mentioned,
-        two switching functions <m>f</m> and <m>g</m> are equivalent if a permutation of the input variables of <m>f</m> gives <m>g</m>.
-        It is important to notice that a permutation of the switching functions is not simply a permutation of the input values <m>\{a, b, c\}</m>.
-        A switching function is a set of output values for the inputs <m>a</m>,
-        <m>b</m>,
-        and <m>c</m>,
-        so when we consider equivalent switching functions,
-        we are permuting <m>2^3</m> possible outputs,
-        not just three input values.
-        For example, each binary triple
-        <m>(a, b, c)</m> has a specific output associated with it.
-        The permutation <m>(acb)</m> changes outputs as follows:
-        <md>
-          <mrow>(0, 0, 0) &amp; \mapsto  (0, 0, 0)</mrow>
-          <mrow>(0, 0, 1) &amp; \mapsto  (0, 1, 0)</mrow>
-          <mrow>(0, 1, 0) &amp; \mapsto  (1, 0, 0)</mrow>
-          <mrow>&amp; \aatavdots{\mapsto}</mrow>
-          <mrow>(1, 1, 0) &amp; \mapsto  (1, 0, 1)</mrow>
-          <mrow>(1, 1, 1) &amp; \mapsto  (1, 1, 1)</mrow>
-        </md>.
-      </p>
-
-      <p>
-        Let <m>X</m> be the set of output values for a switching function in <m>n</m> variables.
-        Then <m>|X|=2^n</m>.
-        We can enumerate these values as follows:
-        <md>
-          <mrow>(0, \ldots, 0, 1) &amp; \mapsto  0</mrow>
-          <mrow>(0, \ldots, 1, 0) &amp; \mapsto  1</mrow>
-          <mrow>(0, \ldots, 1, 1) &amp; \mapsto  2</mrow>
-          <mrow>&amp; \aatavdots{\mapsto}</mrow>
-          <mrow>(1, \ldots, 1, 1) &amp; \mapsto  2^n-1</mrow>
-        </md>.
-        Now let us consider a circuit with four input variables and a single output.
-        Suppose that we can permute the leads of any circuit according to the following permutation group:
-        <md>
-          <mrow>(a), \quad (a,c), \quad (b,d), \quad (a,d,c,b),</mrow>
-          <mrow>(a,b,c,d), \quad (a,b)(c,d), \quad (a,d)(b,c), \quad (a,c)(b,d)</mrow>
-        </md>.
-        The permutations of the four possible input variables induce the permutations of the output values in <xref ref="actions-table-switching-permutation"/>.
-      </p>
-
-      <p>
-        Hence, there are
-        <md>
-          \frac{1}{8} (2^{16} + 2 \cdot 2^{12} + 2 \cdot 2^6 + 3 \cdot 2^{10}) = 9616
-        </md>
-        possible switching functions of four variables under this group of permutations.
-        This number will be even smaller if we consider the full symmetric group on four letters.
-      </p>
-
-      <table xml:id="actions-table-switching-permutation">
-        <title>Permutations of switching functions in four variables</title>
-        <tabular halign="left" top="medium">
-          <row>
-            <cell>Group</cell>
-            <cell/>
-            <cell>Number</cell>
-          </row>
-          <row bottom="medium">
-            <cell>Permutation</cell>
-            <cell>Switching Function Permutation</cell>
-            <cell>of Cycles</cell>
-          </row>
-          <row>
-            <cell><m>(a)</m></cell>
-            <cell><m>(0)</m></cell>
-            <cell><m>16</m></cell>
-          </row>
-          <row>
-            <cell><m>(a, c)</m></cell>
-            <cell><m>(2,8)(3,9)(6,12)(7,13)</m></cell>
-            <cell><m>12</m></cell>
-          </row>
-          <row>
-            <cell><m>(b, d)</m></cell>
-            <cell><m>(1,4)(3,6)(9,12)(11,14)</m></cell>
-            <cell><m>12</m></cell>
-          </row>
-          <row>
-            <cell><m>(a, d, c, b)</m></cell>
-            <cell><m>(1,2,4,8)(3,6.12,9)(5,10)(7,14,13,11)</m></cell>
-            <cell><m>6</m></cell>
-          </row>
-          <row>
-            <cell><m>(a, b, c, d)</m></cell>
-            <cell><m>(1,8,4,2)(3,9,12,6)(5,10)(7,11,13,14)</m></cell>
-            <cell><m>6</m></cell>
-          </row>
-          <row>
-            <cell><m>(a, b)(c, d)</m></cell>
-            <cell><m>(1,2)(4,8)(5,10)(6,9)(7,11)(13,14)</m></cell>
-            <cell><m>10</m></cell>
-          </row>
-          <row>
-            <cell><m>(a, d)(b, c)</m></cell>
-            <cell><m>(1,8)(2,4)(3,12)(5,10)(7,14)(11,13)</m></cell>
-            <cell><m>10</m></cell>
-          </row>
-          <row bottom="medium">
-            <cell><m>(a, c)(b, d)</m></cell>
-            <cell><m>(1,4)(2,8)(3,12)(6,9)(7,13)(11,14)</m></cell>
-            <cell><m>10</m></cell>
-          </row>
-        </tabular>
-
-      </table>
-
-    </subsection>
+          <p>
+            Now suppose that <m>G</m> acts on <m>{\mathcal S}</m> by conjugation.
+            Since all Sylow <m>p</m>-subgroups are conjugate,
+            there can be only one orbit under this action.
+            For <m>P \in {\mathcal S}</m>,
+            <md>
+              |{\mathcal S}| = |\text{orbit of }P| = [G : N(P)]
+            </md>
+            by <xref ref="actions-lemma-distinct-conjugates"/>.
+            But <m>[G : N(P)]</m> is a divisor of <m>|G|</m>;
+            consequently,
+            the number of Sylow <m>p</m>-subgroups of a finite group must divide the order of the group.
+          </p>
+        </proof>
+      </theorem>
+    </introduction>
 
     <subsection xml:id="actions-subsection-historical-note">
       <title>Historical Note</title>
       <p>
-        William Burnside<idx><h>Burnside, William</h></idx>
-        was born in London in 1852.
-        He attended Cambridge University from 1871 to 1875 and won the Smith's Prize in his last year.
-        After his graduation he lectured at Cambridge.
-        He was made a member of the Royal Society in 1893.
-        Burnside wrote approximately 150 papers on topics in applied mathematics,
-        differential geometry, and probability,
-        but his most famous contributions were in group theory.
-        Several of Burnside's conjectures have stimulated research to this day.
-        One such conjecture was that every group of odd order is solvable;
-        that is, for a group <m>G</m> of odd order,
-        there exists a sequence of subgroups
-        <md>
-          G = H_n \supset H_{n-1} \supset \cdots \supset H_1 \supset H_0 = \{ e \}
-        </md>
-        such that <m>H_i</m> is normal in <m>H_{i+1}</m> and <m>H_{i+1} / H_i</m> is abelian.
-        This conjecture was finally proven by W. Feit<idx><h>Feit, W.</h></idx>
-        and J. Thompson<idx><h>Thompson, J.</h></idx>
-        in 1963.
-        Burnside's <pubtitle>The Theory of Groups of Finite Order</pubtitle>,
-        published in 1897,
-        was one of the first books to treat groups in a modern context as opposed to permutation groups.
-        The second edition, published in 1911, is still a classic.
+        Peter Ludvig Mejdell Sylow<idx><h>Sylow, Ludvig</h></idx>
+        was born in 1832 in Christiania, Norway
+        (now Oslo).
+        After attending Christiania University, Sylow taught high school.
+        In 1862 he obtained a temporary appointment at Christiania University.
+        Even though his appointment was relatively brief,
+        he influenced students such as Sophus Lie<idx><h>Lie, Sophus</h></idx>
+        (1842<ndash/>1899).
+        Sylow had a chance at a permanent chair in 1869,
+        but failed to obtain the appointment.
+        In 1872, he published a 10-page paper presenting the theorems that now bear his name.
+        Later Lie and Sylow collaborated on a new edition of Abel's works.
+        In 1898, a chair at Christiania University was finally created for Sylow through the efforts of his student and colleague Lie.
+        Sylow died in 1918.
       </p>
     </subsection>
 
@@ -1393,173 +1051,372 @@
       </statement>
     </exercise>
 
-    <exercise number="8" xml:id="actions-exercise-square">
+    <exercise number="8" xml:id="actions-exercise-order-18">
       <statement>
         <p>
-          If a square remains fixed in the plane,
-          how many different ways can the corners of the square be colored if three colors are used?
+          What are the orders of all Sylow <m>p</m>-subgroups where <m>G</m> has order <m>18</m>,
+          <m>24</m>,
+          <m>54</m>, <m>72</m>, and <m>80</m>?
         </p>
       </statement>
       <hint>
         <p>
-          <m>(3^4 + 3^1 + 3^2 + 3^1 + 3^2 + 3^2 + 3^3 + 3^3)/8 = 21</m>.
+          If <m>|G| = 18 = 2 \cdot 3^2</m>,
+          then the order of a Sylow <m>2</m>-subgroup is <m>2</m>,
+          and the order of a Sylow <m>3</m>-subgroup is <m>9</m>.
         </p>
       </hint>
     </exercise>
 
-    <exercise number="9" xml:id="actions-exercise-triangle">
+    <exercise number="9" xml:id="actions-exercise-S4">
       <statement>
         <p>
-          How many ways can the vertices of an equilateral triangle be colored using three different colors?
-        </p>
-      </statement>
-    </exercise>
-
-    <exercise number="10" xml:id="actions-exercise-6-sided-die">
-      <statement>
-        <p>
-          Find the number of ways a six-sided die can be constructed if each side is marked differently with <m>1, \ldots, 6</m> dots.
-        </p>
-      </statement>
-    </exercise>
-
-    <exercise number="11" xml:id="actions-exercise-cube">
-      <statement>
-        <p>
-          Up to a rotation,
-          how many ways can the faces of a cube be colored with three different colors?
+          Find all the Sylow <m>3</m>-subgroups of <m>S_4</m> and show that they are all conjugate.
         </p>
       </statement>
       <hint>
         <p>
-          The group of rigid motions of the cube can be described by the allowable permutations of the six faces and is isomorphic to <m>S_4</m>.
-          There are the identity cycle, <m>6</m> permutations with the structure <m>(abcd)</m> that correspond to the quarter turns, <m>3</m> permutations with the structure
-          <m>(ab)(cd)</m> that correspond to the half turns, <m>6</m> permutations with the structure
-          <m>(ab)(cd)(ef)</m> that correspond to rotating the cube about the centers of opposite edges,
-          and <m>8</m> permutations with the structure
-          <m>(abc)(def)</m> that correspond to rotating the cube about opposite vertices.
+          The four Sylow <m>3</m>-subgroups of <m>S_4</m> are <m>P_1 = \{ (1), (1 \, 2 \, 3), (1 \, 3 \, 2) \}</m>,
+          <m>P_2 = \{ (1), (1 \, 2 \, 4), (1 \, 4 \, 2) \}</m>,
+          <m>P_3 = \{ (1), (1 \, 3 \, 4), (1 \, 4 \, 3) \}</m>,
+          <m>P_4 = \{ (1), (2 \, 3 \, 4), (2 \, 4 \, 3) \}</m>.
         </p>
       </hint>
     </exercise>
 
-    <exercise number="12" xml:id="actions-exercise-edges-cube">
+    <!--Todo Finish solution.-->
+
+    <exercise number="10" xml:id="actions-exercise-order-45">
       <statement>
         <p>
-          Consider <m>12</m> straight wires of equal lengths with their ends soldered together to form the edges of a cube.
-          Either silver or copper wire can be used for each edge.
-          How many different ways can the cube be constructed?
+          Show that every group of order <m>45</m> has a normal subgroup of order <m>9</m>.
         </p>
       </statement>
     </exercise>
 
-    <exercise number="13" xml:id="actions-exercise-corners-cube">
+    <exercise number="11" xml:id="actions-exercise-normalizer">
       <statement>
         <p>
-          Suppose that we color each of the eight corners of a cube.
-          Using three different colors,
-          how many ways can the corners be colored up to a rotation of the cube?
+          Let <m>H</m> be a Sylow <m>p</m>-subgroup of <m>G</m>.
+          Prove that <m>H</m> is the only Sylow <m>p</m>-subgroup of <m>G</m> contained in <m>N(H)</m>.
         </p>
       </statement>
     </exercise>
 
-    <exercise number="14" xml:id="actions-exercise-tetrahedron">
+    <exercise number="12" xml:id="actions-exercise-order-96">
       <statement>
         <p>
-          Each of the faces of a regular tetrahedron can be painted either red or white.
-          Up to a rotation,
-          how many different ways can the tetrahedron be painted?
-        </p>
-      </statement>
-    </exercise>
-
-    <exercise number="15" xml:id="actions-exercise-hexagon">
-      <statement>
-        <p>
-          Suppose that the vertices of a regular hexagon are to be colored either red or white.
-          How many ways can this be done up to a symmetry of the hexagon?
+          Prove that no group of order <m>96</m> is simple.
         </p>
       </statement>
       <hint>
         <p>
-          <m>(1 \cdot 2^6 + 3 \cdot 2^4 + 4 \cdot 2^3 + 2 \cdot 2^2 + 2 \cdot 2^1)/12 = 13</m>.
+          Since <m>|G| = 96 = 2^5 \cdot 3</m>,
+          <m>G</m> has either one or three Sylow <m>2</m>-subgroups by the Third Sylow Theorem.
+          If there is only one subgroup, we are done.
+          If there are three Sylow <m>2</m>-subgroups,
+          let <m>H</m> and <m>K</m> be two of them.
+          Therefore, <m>|H \cap K| \geq 16</m>;
+          otherwise, <m>HK</m> would have
+          <m>(32 \cdot 32)/8 = 128</m> elements, which is impossible.
+          Thus, <m>H \cap K</m> is normal in both <m>H</m> and <m>K</m> since it has index <m>2</m> in both groups.
         </p>
       </hint>
     </exercise>
 
-    <exercise number="16" xml:id="actions-exercise-benzene">
+    <exercise number="13" xml:id="actions-exercise-order-160">
       <statement>
         <p>
-          A molecule of benzene is made up of six carbon atoms and six hydrogen atoms,
-          linked together in a hexagonal shape as in <xref ref="actions-figure-exercise-benzene"/>.
+          Prove that no group of order <m>160</m> is simple.
+        </p>
+      </statement>
+    </exercise>
 
+    <exercise number="14" xml:id="actions-exercise-order-pk">
+      <statement>
+        <p>
+          If <m>H</m> is a normal subgroup of a finite group <m>G</m> and
+          <m>|H| = p^k</m> for some prime <m>p</m>,
+          show that <m>H</m> is contained in every Sylow <m>p</m>-subgroup of <m>G</m>.
+        </p>
+      </statement>
+    </exercise>
+
+    <exercise number="15" xml:id="actions-exercise-order-p2q2">
+      <statement>
+        <p>
+          Let <m>G</m> be a group of order <m>p^2 q^2</m>,
+          where <m>p</m> and <m>q</m> are distinct primes such that
+          <m>q \nmid p^2 - 1</m> and <m>p \nmid q^2 - 1</m>.
+          Prove that <m>G</m> must be abelian.
+          Find a pair of primes for which this is true.
+        </p>
+      </statement>
+      <hint>
+        <p>
+          Show that <m>G</m> has a normal Sylow <m>p</m>-subgroup of order <m>p^2</m> and a normal Sylow <m>q</m>-subgroup of order <m>q^2</m>.
+        </p>
+      </hint>
+    </exercise>
+
+    <exercise number="16" xml:id="actions-exercise-order-33">
+      <statement>
+        <p>
+          Show that a group of order <m>33</m> has only one Sylow <m>3</m>-subgroup.
+        </p>
+      </statement>
+    </exercise>
+
+    <exercise number="17" xml:id="actions-exercise-normalizer-normal">
+      <statement>
+        <p>
+          Let <m>H</m> be a subgroup of a group <m>G</m>.
+          Prove or disprove that the normalizer of <m>H</m> is normal in <m>G</m>.
+        </p>
+      </statement>
+      <hint>
+        <p>
+          False.
+        </p>
+      </hint>
+    </exercise>
+
+    <exercise number="18" xml:id="actions-exercise-divisible-by-p">
+      <statement>
+        <p>
+          Let <m>G</m> be a finite group whose order is divisible by a prime <m>p</m>.
+          Prove that if there is only one Sylow <m>p</m>-subgroup in <m>G</m>,
+          it must be a normal subgroup of <m>G</m>.
+        </p>
+      </statement>
+    </exercise>
+
+    <exercise number="19" xml:id="actions-exercise-p-to-r-1">
+      <statement>
+        <p>
+          Let <m>G</m> be a group of order <m>p^r</m>, <m>p</m> prime.
+          Prove that <m>G</m> contains a normal subgroup of order <m>p^{r-1}</m>.
+        </p>
+      </statement>
+    </exercise>
+
+    <exercise number="20" xml:id="actions-exercise-order-pnk">
+      <statement>
+        <p>
+          Suppose that <m>G</m> is a finite group of order <m>p^n k</m>,
+          where <m>k \lt p</m>.
+          Show that <m>G</m> must contain a proper nontrivial normal subgroup.
+        </p>
+      </statement>
+    </exercise>
+
+    <!--Todo Complete the solution.-->
+
+    <exercise number="21" xml:id="actions-exercise-normalizer-conjugate">
+      <statement>
+        <p>
+          Let <m>H</m> be a subgroup of a finite group <m>G</m>.
+          Prove that <m>g N(H) g^{-1} = N(gHg^{-1})</m> for any <m>g \in G</m>.
+        </p>
+      </statement>
+    </exercise>
+
+    <!--Todo Complete the solution.-->
+
+    <exercise number="22" xml:id="actions-exercise-order-108">
+      <statement>
+        <p>
+          Prove that a group of order <m>108</m> must have a proper nontrivial normal subgroup.
+        </p>
+      </statement>
+    </exercise>
+
+    <!--Todo Complete the solution.-->
+
+    <exercise number="23" xml:id="actions-exercise-order-175">
+      <statement>
+        <p>
+          Classify all the groups of order <m>175</m> up to isomorphism.
+        </p>
+      </statement>
+    </exercise>
+
+    <exercise number="24" xml:id="actions-exercise-order-255">
+      <statement>
+        <p>
+          Show that every group of order <m>255</m> is cyclic.
+        </p>
+      </statement>
+      <hint>
+        <p>
+          If <m>G</m> is abelian, then <m>G</m> is cyclic,
+          since <m>|G| = 3 \cdot 5 \cdot 17</m>.
+        </p>
+      </hint>
+    </exercise>
+
+    <!--Todo Complete the solution.-->
+
+    <exercise number="25" xml:id="actions-exercise-G-isomorphic-P1-Pn">
+      <statement>
+        <p>
+          Let <m>G</m> have order <m>p_1^{e_1} \cdots p_n^{e_n}</m> and suppose that <m>G</m> has <m>n</m> Sylow <m>p</m>-subgroups
+          <m>P_1, \ldots, P_n</m> where <m>|P_i| = p_i^{e_i}</m>.
+          Prove that <m>G</m> is isomorphic to <m>P_1 \times \cdots \times P_n</m>.
+        </p>
+      </statement>
+    </exercise>
+
+    <!--Todo Complete the solution.-->
+
+    <exercise number="26" xml:id="actions-exercise-inner-automorphism">
+      <statement>
+        <p>
+          Let <m>P</m> be a normal Sylow <m>p</m>-subgroup of <m>G</m>.
+          Prove that every inner automorphism of <m>G</m> fixes <m>P</m>.
+        </p>
+      </statement>
+    </exercise>
+
+    <exercise number="27" xml:id="actions-exercise-odd-order-nonabelain">
+      <statement>
+        <p>
+          What is the smallest possible order of a group <m>G</m> such that <m>G</m> is nonabelian and <m>|G|</m> is odd?
+          Can you find such a group?
+        </p>
+      </statement>
+    </exercise>
+
+    <!--Todo Complete the solution.-->
+
+    <exercise number="28" xml:id="actions-exercise-frattini-lemma">
+      <title>The Frattini Lemma</title>
+      <statement>
+        <p>
+          If <m>H</m> is a normal subgroup of a finite group <m>G</m> and <m>P</m> is a Sylow <m>p</m>-subgroup of <m>H</m>,
+          for each <m>g \in G</m> show that there is an <m>h</m> in <m>H</m> such that <m>gPg^{-1} = hPh^{-1}</m>.
+          Also, show that if <m>N</m> is the normalizer of <m>P</m>,
+          then <m>G= HN</m>.
+        </p>
+      </statement>
+    </exercise>
+
+    <exercise number="29" xml:id="actions-exercise-order-pnq">
+      <statement>
+        <p>
+          Show that if the order of <m>G</m> is <m>p^nq</m>,
+          where <m>p</m> and <m>q</m> are primes and <m>p&gt;q</m>,
+          then <m>G</m> contains a proper nontrivial normal subgroup.
+        </p>
+      </statement>
+    </exercise>
+
+    <!--Todo Fix this and complete the solution.-->
+
+    <exercise number="30" xml:id="actions-exercise-distinct-conjugates">
+      <statement>
+        <p>
+          Prove that the number of distinct conjugates of a subgroup <m>H</m> of a finite group <m>G</m> is <m>[G : N(H) ]</m>.
+        </p>
+      </statement>
+      <hint>
+        <p>
+          Define a mapping between the right cosets of <m>N(H)</m> in <m>G</m> and the conjugates of <m>H</m> in <m>G</m> by <m>N(H) g \mapsto g^{-1} H g</m>.
+          Prove that this map is a bijection.
+        </p>
+      </hint>
+    </exercise>
+
+    <!--Todo Complete the solution.-->
+
+    <exercise number="31" xml:id="actions-exercise-S5-D4">
+      <statement>
+        <p>
+          Prove that a Sylow <m>2</m>-subgroup of <m>S_5</m> is isomorphic to <m>D_4</m>.
+        </p>
+      </statement>
+    </exercise>
+
+    <exercise number="32" xml:id="actions-exercise-another-proof">
+      <title>Another Proof of the Sylow Theorems</title>
+      <statement>
+        <p>
           <ol>
             <li>
               <p>
-                How many different compounds can be formed by replacing one or more of the hydrogen atoms with a chlorine atom?
+                Suppose <m>p</m> is prime and <m>p</m> does not divide <m>m</m>.
+                Show that
+                <md>
+                  p \nmid \binom{p^k m}{p^k}
+                </md>.
               </p>
             </li>
 
             <li>
               <p>
-                Find the number of different chemical compounds that can be formed by replacing three of the six hydrogen atoms in a benzene ring with a <m>CH_3</m> radical.
+                Let <m>{\mathcal S}</m> denote the set of all <m>p^k</m> element subsets of <m>G</m>.
+                Show that <m>p</m> does not divide <m>|{\mathcal S}|</m>.
+              </p>
+            </li>
+
+            <li>
+              <p>
+                Define an action of <m>G</m> on
+                <m>{\mathcal S}</m> by left multiplication,
+                <m>aT = \{ at : t \in T \}</m> for <m>a \in G</m> and <m>T \in {\mathcal S}</m>.
+                Prove that this is a group action.
+              </p>
+            </li>
+
+            <li>
+              <p>
+                Prove <m>p \nmid | {\mathcal O}_T|</m> for some <m>T \in {\mathcal S}</m>.
+              </p>
+            </li>
+
+            <li>
+              <p>
+                Let <m>\{ T_1, \ldots, T_u \}</m> be an orbit such that
+                <m>p \nmid u</m> and <m>H = \{ g \in G : gT_1 = T_1 \}</m>.
+                Prove that <m>H</m> is a subgroup of <m>G</m> and show that <m>|G| = u |H|</m>.
+              </p>
+            </li>
+
+            <li>
+              <p>
+                Show that <m>p^k</m> divides <m>|H|</m> and <m>p^k \leq |H|</m>.
+              </p>
+            </li>
+
+            <li>
+              <p>
+                Show that <m>|H| = |{\mathcal O}_T| \leq p^k</m>;
+                conclude that therefore <m>p^k = |H|</m>.
               </p>
             </li>
           </ol>
         </p>
-
-        <figure xml:id="actions-figure-exercise-benzene">
-          <caption>A benzene ring</caption>
-            <!-- Replaced figure with tikz figure - TWJ 5/6/2010 -->
-          <image width="30%" xml:id="exercise-benzene">
-          	<description>A hexagon with hydrogen atoms, H, attached at each vertex.</description>
-            <latex-image>
-                <xi:include href="tikz/exercise-benzene.tex" parse="text"/>
-            </latex-image>
-          </image>
-
-        </figure>
       </statement>
     </exercise>
 
-    <exercise number="17" xml:id="actions-exercise-input-variables">
+    <exercise number="33" xml:id="actions-exercise-G-prime">
       <statement>
         <p>
-          How many equivalence classes of switching functions are there if the input variables <m>x_1</m>,
-          <m>x_2</m>,
-          and <m>x_3</m> can be permuted by any permutation in <m>S_3</m>?
-          What if the input variables <m>x_1</m>, <m>x_2</m>, <m>x_3</m>,
-          and <m>x_4</m> can be permuted by any permutation in <m>S_4</m>?
+          Let <m>G</m> be a group.
+          Prove that <m>G' = \langle a b a^{-1} b^{-1} : a, b \in G \rangle</m> is a normal subgroup of <m>G</m> and <m>G/G'</m> is abelian.
+          Find an example to show that
+          <m>\{ a b a^{-1} b^{-1} : a, b \in G \}</m> is not necessarily a group.
         </p>
       </statement>
       <hint>
         <p>
-          <m>(1 \cdot 2^8 + 3 \cdot 2^6 + 2 \cdot 2^4)/6 = 80</m>.
+          Let <m>a G', b G' \in G/G'</m>.
+          Then <m>(a G')( b G') = ab G' = ab(b^{-1}a^{-1}ba) G' = (abb^{-1}a^{-1})ba G' = ba G'</m>.
         </p>
       </hint>
     </exercise>
 
-    <exercise number="18" xml:id="actions-exercise-switching-functions">
-      <statement>
-        <p>
-          How many equivalence classes of switching functions are there if the input variables <m>x_1</m>,
-          <m>x_2</m>,
-          <m>x_3</m>,
-          and <m>x_4</m> can be permuted by any permutation in the subgroup of <m>S_4</m> generated by the permutation <m>(x_1, x_2, x_3, x_4)</m>?
-        </p>
-      </statement>
-    </exercise>
-
-    <exercise number="19" xml:id="actions-exercise-necktie">
-      <statement>
-        <p>
-          A striped necktie has <m>12</m> bands of color.
-          Each band can be colored by one of four possible colors.
-          How many possible different-colored neckties are there?
-        </p>
-      </statement>
-    </exercise>
-
-    <exercise number="20" xml:id="actions-exercise-faithfully">
+    <exercise number="34" xml:id="actions-exercise-faithfully">
       <statement>
         <p>
           A group acts <term>faithfully</term>
@@ -1569,7 +1426,7 @@
       </statement>
     </exercise>
 
-    <exercise number="21" xml:id="actions-exercise-abelian-pn">
+    <exercise number="35" xml:id="actions-exercise-abelian-pn">
       <statement>
         <p>
           Let <m>p</m> be prime.
@@ -1582,7 +1439,7 @@
 
     <!--Todo Finish this solution.-->
 
-    <exercise number="22" xml:id="actions-exercise-centralizer">
+    <exercise number="36" xml:id="actions-exercise-centralizer">
       <statement>
         <p>
           Let <m>a \in G</m>.
@@ -1597,7 +1454,7 @@
       </hint>
     </exercise>
 
-    <exercise number="23" xml:id="actions-exercise-ZG">
+    <exercise number="37" xml:id="actions-exercise-ZG">
       <statement>
         <p>
           Let <m>|G| = p^n</m> be a nonabelian group for <m>p</m> prime.
@@ -1608,7 +1465,7 @@
 
     <!--Todo Complete this solution.-->
 
-    <exercise number="24" xml:id="actions-exercise-finite-G-set">
+    <exercise number="38" xml:id="actions-exercise-finite-G-set">
       <statement>
         <p>
           Let <m>G</m> be a group with order <m>p^n</m> where <m>p</m> is prime and <m>X</m> a finite <m>G</m>-set.
@@ -1620,7 +1477,7 @@
 
     <!--Todo Complete this solution.-->
 
-    <exercise number="25" xml:id="actions-exercise-subgroup-p2">
+    <exercise number="39" xml:id="actions-exercise-subgroup-p2">
       <statement>
         <p>
           If <m>G</m> is a group of order <m>p^n</m>,
