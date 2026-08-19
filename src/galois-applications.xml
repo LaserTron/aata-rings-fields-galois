@@ -276,7 +276,7 @@
 
       <figure xml:id="galois-figure-4">
         <caption>The graph of <m>f(x) = x^5 - 6 x^3 - 27 x - 3</m></caption>
-        <image width="70%" xml:id="galois-quintic">
+        <image width="46%" xml:id="galois-quintic">
         	<description>The graph is one a set of rectangular axes and starts below the horizontal axis, increases to about 68 at x approximately equal to 2, while passing through the horizontal axis at about minus 3.  The graph then decreases to about minus 73 at x equal to about 2.3, while passing through the horizontal axis at about minus 0.2. Finally, the graph increases to 20 at about 3.2, while passing through the horizontal axis at about 3.</description>
             <sageplot>
             f(x) = x^5 - 6*x^3 -27*x -3

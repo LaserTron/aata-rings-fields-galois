@@ -46,18 +46,25 @@ working under the direction of the course instructor.
 
 ## Setting up the build environment
 
-The build uses [pretext-cli](https://github.com/PreTeXtBook/pretext-cli), pinned to the
-version in `requirements.txt`. Set up an isolated Python virtual environment rather than
-installing globally:
+```bash
+scripts/setup.sh
+```
+
+This is the one-command path: after cloning the repo, running this script creates an
+isolated Python virtual environment in `.venv/` (already gitignored), installs
+[pretext-cli](https://github.com/PreTeXtBook/pretext-cli) pinned to the version in
+`requirements.txt`, and checks for the optional system dependencies PDF-related targets
+need (`xelatex`, `pdfjam`, `zip`), printing what's missing rather than failing silently
+later. It's safe to re-run at any time. All commands below assume you run them from the
+repository root using `.venv/bin/pretext`.
+
+If you'd rather do it by hand instead:
 
 ```bash
 python3 -m venv .venv
 .venv/bin/pip install --upgrade pip
 .venv/bin/pip install -r requirements.txt
 ```
-
-This creates `.venv/` (already gitignored) with `pretext` installed at the pinned version.
-All commands below assume you run them from the repository root using `.venv/bin/pretext`.
 
 PDF output additionally requires a TeX installation with `xelatex` on the `PATH` (e.g. TeX Live).
 The 2-up printable imposition additionally requires
