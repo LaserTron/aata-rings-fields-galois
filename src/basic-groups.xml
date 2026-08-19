@@ -584,4 +584,401 @@
       and <m>b^p \equiv b \pmod p</m> for every integer <m>b</m>.
     </p>
   </section>
+
+  <section xml:id="groups-section-groups-acting-on-sets">
+    <title>Groups Acting on Sets</title>
+    <p>
+      Let <m>X</m> be a set and <m>G</m> be a group.
+      A <term>(left) action</term><idx><h>Group</h><h>action</h></idx>
+      of <m>G</m> on <m>X</m> is a map
+      <m>G \times X \rightarrow X</m> given by <m>(g,x) \mapsto gx</m>, where
+
+      <ol>
+        <li>
+          <p>
+            <m>ex = x</m> for all <m>x \in X</m>;
+          </p>
+        </li>
+
+        <li>
+          <p>
+            <m>(g_1 g_2)x = g_1(g_2 x)</m> for all <m>x \in X</m> and all <m>g_1, g_2 \in G</m>.
+          </p>
+        </li>
+      </ol>
+
+      Under these considerations <m>X</m> is called a
+      <idx><h><m>G</m>-set</h></idx><term><m>G</m>-set</term>.
+      Notice that we are not requiring <m>X</m> to be related to <m>G</m> in any way.
+      It is true that every group <m>G</m> acts on every set <m>X</m> by the trivial action <m>(g,x) \mapsto x</m>;
+      however, group actions are more interesting if the set <m>X</m> is somehow related to the group <m>G</m>.
+    </p>
+
+    <example xml:id="groups-example-gl2-action">
+      <p>
+        Let <m>G = GL_2( {\mathbb R} )</m> and <m>X = {\mathbb R}^2</m>.
+        Then <m>G</m> acts on <m>X</m> by left multiplication.
+        If <m>v \in {\mathbb R}^2</m> and <m>I</m> is the identity matrix,
+        then <m>Iv = v</m>.
+        If <m>A</m> and <m>B</m> are <m>2 \times 2</m> invertible matrices,
+        then <m>(AB)v = A(Bv)</m> since matrix multiplication is associative.
+      </p>
+    </example>
+
+    <example xml:id="groups-example-d4">
+      <p>
+        Let <m>G = D_4</m> be the symmetry group of a square.
+        If <m>X = \{ 1, 2, 3, 4 \}</m> is the set of vertices of the square,
+        then we can consider <m>D_4</m> to consist of the following permutations:
+        <md>
+          \{ (1), (1 \, 3), (2 \, 4), (1 \, 4 \, 3 \, 2), (1 \, 2 \, 3 \, 4), (1 \, 2)(3 \, 4), (1 \, 4)(2 \, 3), (1 \, 3)(2 \, 4) \}
+        </md>.
+        The elements of <m>D_4</m> act on <m>X</m> as functions.
+        The permutation <m>(1 \, 3)(2 \, 4)</m> acts on vertex <m>1</m> by sending it to vertex <m>3</m>,
+        on vertex <m>2</m> by sending it to vertex <m>4</m>, and so on.
+        It is easy to see that the  axioms of a group action are satisfied.
+      </p>
+    </example>
+
+    <p>
+      In general, if <m>X</m> is any set and <m>G</m> is a subgroup of <m>S_X</m>,
+      the group of all permutations acting on <m>X</m>,
+      then <m>X</m> is a <m>G</m>-set under the group action
+      <md>
+        (\sigma, x) \mapsto \sigma(x)
+      </md>
+      for <m>\sigma \in G</m> and <m>x \in X</m>.
+    </p>
+
+    <example xml:id="groups-example-left-mult">
+      <p>
+        If we let <m>X = G</m>,
+        then every group <m>G</m> acts on itself by the left regular representation;
+        that is, <m>(g,x) \mapsto \lambda_g(x) = gx</m>,
+        where  <m>\lambda_g</m> is left multiplication:
+        <md>
+          <mrow>e \cdot x = \lambda_e x = ex = x</mrow>
+          <mrow>(gh) \cdot x = \lambda_{gh}x = \lambda_g \lambda_h x = \lambda_g(hx) = g \cdot ( h \cdot x)</mrow>
+        </md>.
+        If <m>H</m> is a subgroup of <m>G</m>,
+        then <m>G</m> is an <m>H</m>-set under left multiplication by elements of <m>H</m>.
+      </p>
+    </example>
+
+    <example xml:id="groups-example-conjugation">
+      <p>
+        Let <m>G</m> be a group and suppose that <m>X=G</m>.
+        If <m>H</m> is a subgroup of <m>G</m>,
+        then <m>G</m> is an <m>H</m>-set under <idx><h>Conjugation</h></idx><term>conjugation</term>;
+        that is, we can define an action of <m>H</m> on <m>G</m>,
+        <md>
+          H \times G \rightarrow G
+        </md>,
+        via
+        <md>
+          (h,g) \mapsto hgh^{-1}
+        </md>
+        for <m>h \in H</m> and <m>g \in G</m>.
+        Clearly, the first axiom for a group action holds.
+        Observing that
+        <md>
+          <mrow>(h_1 h_2, g) &amp; = h_1 h_2 g (h_1 h_2 )^{-1}</mrow>
+          <mrow>&amp; = h_1( h_2 g h_2^{-1}) h_1^{-1}</mrow>
+          <mrow>&amp; =  (h_1, (h_2, g) )</mrow>
+        </md>,
+        we see that the second condition is also satisfied.
+      </p>
+    </example>
+
+    <example xml:id="groups-example-left-cosets">
+      <p>
+        Let <m>H</m> be a subgroup of <m>G</m> and
+        <m>{\mathcal L}_H</m> the set of left cosets of <m>H</m>.
+        The set <m>{\mathcal L}_H</m> is a <m>G</m>-set under the action
+        <md>
+          (g, xH) \mapsto gxH
+        </md>.
+        Again, it is easy to see that the first axiom is true.
+        Since <m>(g g')xH = g( g'x H)</m>,
+        the second axiom is  also true.
+      </p>
+    </example>
+
+    <p>
+      If <m>G</m> acts on a set <m>X</m> and <m>x, y \in X</m>,
+      then <m>x</m> is said to be <term><m>G</m>-equivalent</term><idx><h><m>G</m>-equivalent</h></idx>
+      to <m>y</m> if there exists a <m>g \in G</m> such that <m>gx =y</m>.
+      We write <m>x \sim_G y</m> or
+      <m>x \sim y</m> if two elements are <m>G</m>-equivalent.
+    </p>
+
+    <proposition>
+      <statement>
+        <p>
+          Let <m>X</m> be a <m>G</m>-set.
+          Then <m>G</m>-equivalence is an equivalence relation on <m>X</m>.
+        </p>
+      </statement>
+
+      <proof>
+        <p>
+          The relation <m>\sim</m> is reflexive since <m>ex = x</m>.
+          Suppose that <m>x \sim y</m> for <m>x, y \in X</m>.
+          Then there exists a <m>g</m> such that <m>gx = y</m>.
+          In this case <m>g^{-1}y=x</m>;
+          hence, <m>y \sim x</m>.
+          To show that the relation is transitive,
+          suppose that <m>x \sim y</m> and <m>y \sim z</m>.
+          Then there must exist group elements <m>g</m> and <m>h</m> such that <m>gx = y</m> and <m>hy= z</m>.
+          So <m>z = hy = (hg)x</m>, and <m>x</m> is equivalent to <m>z</m>.
+        </p>
+      </proof>
+    </proposition>
+
+    <p>
+      If <m>X</m> is a <m>G</m>-set,
+      then each partition of <m>X</m> associated with <m>G</m>-equivalence is called an <term>orbit</term><idx><h>Orbit</h></idx>
+      of <m>X</m> under <m>G</m>.
+      We will denote the orbit that contains an element <m>x</m> of <m>X</m> by <m>{\mathcal O}_x</m>.
+
+      <notation>
+        <usage><m>{\mathcal O}_x</m></usage>
+        <description>orbit of <m>x</m></description>
+      </notation>
+
+    </p>
+
+    <example xml:id="groups-example-permute">
+      <p>
+        Let <m>G</m> be the permutation group defined by
+        <md>
+          G =\{(1), (1 \,  2  \, 3), (1 \, 3  \, 2), (4 \,  5), (1 \,  2  \, 3)(4  \, 5), (1 \, 3  \, 2)(4  \, 5) \}
+        </md>
+        and <m>X = \{ 1, 2, 3, 4, 5\}</m>.
+        Then <m>X</m> is a <m>G</m>-set.
+        The orbits are <m>{\mathcal O}_1 = {\mathcal O}_2 = {\mathcal O}_3 =\{1, 2, 3\}</m> and <m>{\mathcal O}_4 = {\mathcal O}_5 = \{4, 5\}</m>.
+      </p>
+    </example>
+
+    <p>
+      Now suppose that <m>G</m> is a group acting on a set <m>X</m> and let <m>g</m> be an element of <m>G</m>.
+      The <term>fixed point set</term><idx><h>Fixed point set</h></idx>
+      of <m>g</m> in <m>X</m>, denoted by <m>X_g</m>,
+      is the set of all <m>x \in X</m> such that <m>gx = x</m>.
+
+      <notation>
+        <usage><m>X_g</m></usage>
+        <description>fixed point set of <m>g</m></description>
+      </notation>
+
+      We can also study the group elements <m>g</m> that fix a given <m>x \in X</m>.
+      This set is more than a subset of <m>G</m>, it is a subgroup.
+      This subgroup is called the <term>stabilizer subgroup</term><idx><h>Subgroup</h><h>stabilizer</h></idx> or
+      <term>isotropy subgroup</term><idx><h>Subgroup</h><h>isotropy</h></idx>
+      of <m>x</m>.
+      We will denote the stabilizer subgroup of <m>x</m> by <m>G_x</m>.
+
+      <notation>
+        <usage><m>G_x</m></usage>
+        <description>isotropy subgroup of <m>x</m></description>
+      </notation>
+
+    </p>
+
+    <remark>
+      <p>
+        It is important to remember that
+        <m>X_g \subset X</m> and <m>G_x \subset G</m>.
+      </p>
+    </remark>
+
+    <example xml:id="groups-example-stabilizer">
+      <p>
+        Let <m>X = \{1, 2, 3, 4, 5, 6\}</m> and suppose that <m>G</m> is the permutation group given by the permutations
+        <md>
+          \{ (1), (1 \, 2)(3  \, 4  \, 5  \, 6), (3 \,  5)(4  \, 6), (1  \, 2)( 3  \, 6  \, 5  \, 4) \}
+        </md>.
+        Then the fixed point sets  of <m>X</m> under the action of <m>G</m> are
+        <md>
+          <mrow>X_{(1)}  =  X,</mrow>
+          <mrow>X_{(3 \,  5)(4  \, 6)}  =  \{1,2\},</mrow>
+          <mrow>X_{(1 \, 2)(3  \, 4  \, 5  \, 6)}  = X_{(1  \, 2)(3  \, 6  \,5  \, 4)}  =  \emptyset</mrow>
+        </md>,
+        and the stabilizer subgroups are
+        <md>
+          <mrow>G_1 =  G_2  =  \{(1), (3  \, 5)(4  \, 6) \},</mrow>
+          <mrow>G_3  = G_4  = G_5  = G_6 =  \{(1)\}</mrow>
+        </md>.
+        It is easily seen that <m>G_x</m> is a subgroup of <m>G</m> for each <m>x \in X</m>.
+      </p>
+    </example>
+
+    <proposition>
+      <statement>
+        <p>
+          Let <m>G</m> be a group acting on a set <m>X</m> and <m>x \in X</m>.
+          The stabilizer group of <m>x</m>,
+          <m>G_x</m>, is a subgroup of <m>G</m>.
+        </p>
+      </statement>
+
+      <proof>
+        <p>
+          Clearly, <m>e \in G_x</m> since the identity fixes every element in the set <m>X</m>.
+          Let <m>g, h \in G_x</m>.
+          Then <m>gx = x</m> and <m>hx = x</m>.
+          So <m>(gh)x = g(hx) = gx = x</m>;
+          hence, the product of two elements in <m>G_x</m> is also in <m>G_x</m>.
+          Finally, if <m>g \in G_x</m>,
+          then <m>x = ex = (g^{-1}g)x = (g^{-1})gx = g^{-1} x</m>.
+          So <m>g^{-1}</m> is in <m>G_x</m>.
+        </p>
+      </proof>
+    </proposition>
+
+    <p>
+      We will denote the number of elements in the fixed point set of an element <m>g \in G</m> by <m>|X_g|</m> and denote the number of elements in the orbit of <m>x \in X</m> by <m>|{\mathcal O}_x|</m>.
+      The next theorem demonstrates the relationship between orbits of an element <m>x \in X</m> and the left cosets of <m>G_x</m> in <m>G</m>.
+    </p>
+        <!-- typo corrected.  Suggested by L. Franklin. -->
+        <!-- TWJ - 12/19/2011 -->
+    <theorem xml:id="groups-theorem-orbit">
+      <statement>
+        <p>
+          Let <m>G</m> be a finite group and <m>X</m> a finite <m>G</m>-set.
+          If <m>x \in X</m>, then <m>|{\mathcal O}_x| = [G:G_x]</m>.
+        </p>
+      </statement>
+
+      <proof>
+        <p>
+          We know that <m>|G|/|G_x|</m> is the number of left cosets of <m>G_x</m> in <m>G</m> by Lagrange's Theorem (<xref ref="groups-theorem-lagrange"/>).
+          We will define a bijective  map <m>\phi</m> between the orbit
+          <m>{\mathcal O}_x</m> of <m>X</m> and the set of left cosets
+          <m>{\mathcal L}_{G_x}</m> of <m>G_x</m> in <m>G</m>.
+          Let <m>y \in {\mathcal O}_x</m>.
+          Then there exists a <m>g</m> in <m>G</m> such that <m>g x = y</m>.
+          Define <m>\phi</m> by <m>\phi( y ) = g G_x</m>.
+          To show that <m>\phi</m> is one-to-one,
+          assume that <m>\phi(y_1) = \phi(y_2)</m>.
+          Then
+          <md>
+            \phi(y_1) = g_1 G_x = g_2 G_x = \phi(y_2)
+          </md>,
+          where <m>g_1 x = y_1</m> and <m>g_2 x = y_2</m>.
+          Since <m>g_1 G_x = g_2 G_x</m>,
+          there exists a <m>g \in G_x</m> such that <m>g_2 = g_1 g</m>,
+          <md>
+            y_2 = g_2 x = g_1 g x = g_1 x = y_1;
+          </md>
+          consequently, the map <m>\phi</m> is  one-to-one.
+          Finally, we must show that the map <m>\phi</m> is onto.
+          Let <m>g G_x</m> be a left coset.
+          If <m>g x = y</m>, then <m>\phi(y) = g G_x</m>.
+        </p>
+      </proof>
+    </theorem>
+  </section>
+
+  <exercises xml:id="groups-exercises" filenamebase="basic-groups">
+    <title>Exercises</title>
+
+    <exercise number="1" xml:id="groups-exercise-equivalence-relation">
+      <statement>
+        <p>
+          <xref first="groups-example-gl2-action" last="groups-example-left-cosets">Examples</xref> in <xref ref="groups-section-groups-acting-on-sets"/> each describe an action of a group <m>G</m> on a set <m>X</m>,
+          which will give rise to the equivalence relation defined by <m>G</m>-equivalence.
+          For each example,
+          compute the equivalence classes of the equivalence relation,
+          the <m>G</m>-<term>equivalence classes</term>.
+        </p>
+      </statement>
+      <hint>
+        <p>
+          <xref ref="groups-example-gl2-action"/>:
+          <m>0</m>, <m>{\mathbb R}^2 \setminus \{ 0 \}</m>.
+          <xref ref="groups-example-d4"/>:
+          <m>X = \{ 1, 2, 3, 4 \}</m>.
+        </p>
+      </hint>
+    </exercise>
+
+    <exercise number="2" xml:id="groups-exercise-permutation">
+      <statement>
+        <p>
+          Compute all <m>X_g</m> and all <m>G_x</m> for each of the following permutation groups.
+
+          <ol>
+            <li>
+              <p>
+                <m>X= \{1, 2, 3\}</m>,
+                <m>G=S_3=\{(1), (1 \, 2), (1 \, 3), (2 \, 3), (1 \, 2 \, 3), (1 \, 3 \, 2) \}</m>
+              </p>
+            </li>
+
+            <li>
+              <p>
+                <m>X = \{1, 2, 3, 4, 5, 6\}</m>,
+                <m>G = \{(1), (1 \, 2), (3 \, 4 \, 5), (3 \, 5 \, 4), (1 \, 2)(3 \, 4 \, 5), (1 \, 2)(3 \, 5 \, 4) \}</m>
+              </p>
+            </li>
+          </ol>
+        </p>
+      </statement>
+      <hint>
+        <p>
+          (a) <m>X_{(1)} = \{1, 2, 3 \}</m>, <m>X_{(1 \, 2)} = \{3 \}</m>,
+          <m>X_{(1 \, 3)} = \{ 2 \}</m>, <m>X_{(2 \, 3)} = \{1 \}</m>,
+          <m>X_{(1 \, 2 \, 3)} = X_{(1 \, 3 \, 2)} = \emptyset</m>. <m>G_1 = \{ (1), (2 \, 3) \}</m>,
+          <m>G_2 = \{(1), (1 \, 3) \}</m>, <m>G_3 = \{ (1), (1 \, 2)\}</m>.
+        </p>
+      </hint>
+    </exercise>
+
+    <exercise number="3" xml:id="groups-exercise-equivalence-classes">
+      <statement>
+        <p>
+          Compute the <m>G</m>-equivalence classes of <m>X</m> for each of the <m>G</m>-sets in <xref ref="groups-exercise-permutation"/>.
+          For each <m>x \in X</m> verify that <m>|G|=|{\mathcal O}_x| \cdot |G_x|</m>.
+        </p>
+      </statement>
+      <hint>
+        <p>
+          (a) <m>{\mathcal O}_1 = {\mathcal O}_2 = {\mathcal O}_3 = \{ 1, 2, 3\}</m>.
+        </p>
+      </hint>
+    </exercise>
+
+    <exercise number="4" xml:id="groups-exercise-R-G-set">
+      <statement>
+        <p>
+          Let <m>G</m> be the additive group of real numbers.
+          Let the action of <m>\theta \in G</m> on the real plane
+          <m>{\mathbb R}^2</m> be given by rotating the plane counterclockwise about the origin through <m>\theta</m> radians.
+          Let <m>P</m> be a point on the plane other than the origin.
+
+          <ol>
+            <li>
+              <p>
+                Show that <m>{\mathbb R}^2</m> is a <m>G</m>-set.
+              </p>
+            </li>
+
+            <li>
+              <p>
+                Describe geometrically the orbit containing <m>P</m>.
+              </p>
+            </li>
+
+            <li>
+              <p>
+                Find the group <m>G_P</m>.
+              </p>
+            </li>
+          </ol>
+        </p>
+      </statement>
+    </exercise>
+
+  </exercises>
 </chapter>
