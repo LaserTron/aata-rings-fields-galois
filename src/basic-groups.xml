@@ -478,158 +478,6 @@
 
   </section>
 
-  <section xml:id="groups-section-homomorphisms-normal-quotients">
-    <title>Homomorphisms, Normal Subgroups and Quotients</title>
-    <p>
-      A <term>homomorphism</term><idx><h>Group</h><h>homomorphism of</h></idx>
-      between groups <m>G</m> and <m>H</m> is a map <m>\phi : G \rightarrow H</m> such that
-      <md>
-        \phi(g_1 g_2) = \phi(g_1)\phi(g_2)
-      </md>
-      for all <m>g_1, g_2 \in G</m>.
-      The <term>kernel</term><idx><h>Kernel</h><h>of a group homomorphism</h></idx>
-      of <m>\phi</m> is
-      <md>
-        \ker \phi = \{ g \in G : \phi(g) = e_H \}
-      </md>.
-      <notation>
-        <usage><m>\ker \phi</m></usage>
-        <description>kernel of <m>\phi</m></description>
-      </notation>
-    </p>
-
-    <p>
-      A subgroup <m>N \leq G</m> is <term>normal</term><idx><h>Subgroup</h><h>normal</h></idx><idx><h>Normal subgroup</h></idx>
-      in <m>G</m>, written <m>N \trianglelefteq G</m>,
-      if <m>gN = Ng</m> for every <m>g \in G</m>;
-      that is, its left and right cosets coincide.
-      For <m>g \in G</m>, the element <m>gag^{-1}</m> is the
-      <term>conjugate</term><idx><h>Conjugate</h></idx> of <m>a</m> by <m>g</m>,
-      and <m>gNg^{-1} = \{gng^{-1} : n \in N\}</m> is a conjugate of the subset <m>N</m>.
-    </p>
-
-    <theorem xml:id="groups-theorem-normal-conjugation">
-      <statement>
-        <p>
-          Let <m>N \leq G</m>.
-          The following are equivalent:
-        </p>
-        <p>
-          <ol>
-            <li><p><m>N \trianglelefteq G</m>;</p></li>
-            <li><p><m>gNg^{-1} \subset N</m> for all <m>g \in G</m>;</p></li>
-            <li><p><m>gNg^{-1} = N</m> for all <m>g \in G</m>, i.e. <m>N</m> is closed under conjugation.</p></li>
-          </ol>
-        </p>
-      </statement>
-      <proof>
-        <p>
-          (1) <m>\Rightarrow</m> (2).
-          Since <m>gN = Ng</m>, for <m>n \in N</m> there is <m>n' \in N</m> with <m>gn = n'g</m>,
-          so <m>gng^{-1} = n' \in N</m>.
-        </p>
-        <p>
-          (2) <m>\Rightarrow</m> (3).
-          Applying (2) to <m>g^{-1}</m> gives <m>g^{-1}Ng \subset N</m>,
-          i.e. <m>N \subset gNg^{-1}</m>;
-          combined with <m>gNg^{-1} \subset N</m>, this gives equality.
-        </p>
-        <p>
-          (3) <m>\Rightarrow</m> (1).
-          For <m>n \in N</m>, <m>gng^{-1} = n'</m> for some <m>n' \in N</m>,
-          so <m>gn = n'g \in Ng</m>; hence <m>gN \subset Ng</m>,
-          and symmetrically <m>Ng \subset gN</m>.
-        </p>
-      </proof>
-    </theorem>
-
-    <theorem xml:id="groups-theorem-kernel-normal">
-      <statement>
-        <p>
-          The kernel of a homomorphism <m>\phi : G \rightarrow H</m> is a normal subgroup of <m>G</m>.
-        </p>
-      </statement>
-      <proof>
-        <p>
-          Let <m>K = \ker \phi</m>.
-          By <xref ref="groups-proposition-subgroup-test"/>, <m>K \leq G</m>:
-          <m>e \in K</m>, and if <m>k_1, k_2 \in K</m> then
-          <m>\phi(k_1 k_2^{-1}) = \phi(k_1) \phi(k_2)^{-1} = e_H</m>, so <m>k_1 k_2^{-1} \in K</m>.
-          For <m>g \in G</m> and <m>k \in K</m>,
-          <md>
-            \phi(g k g^{-1}) = \phi(g) \phi(k) \phi(g)^{-1} = \phi(g) e_H \phi(g)^{-1} = e_H
-          </md>,
-          so <m>gkg^{-1} \in K</m>.
-          Thus <m>gKg^{-1} \subset K</m> for every <m>g \in G</m>,
-          and <m>K</m> is normal by <xref ref="groups-theorem-normal-conjugation"/>.
-        </p>
-      </proof>
-    </theorem>
-
-    <p>
-      If <m>N \trianglelefteq G</m>, the cosets of <m>N</m> form a group under
-        <m>(aN)(bN) = abN</m>,
-        the <term>quotient group</term><idx><h>Group</h><h>quotient</h></idx>
-        <m>G/N</m>.
-        <notation>
-          <usage><m>G/N</m></usage>
-          <description>quotient group of <m>G</m> by <m>N</m></description>
-        </notation>
-      </p>
-
-      <theorem xml:id="groups-theorem-quotient-group">
-        <statement>
-          <p>
-            If <m>N \trianglelefteq G</m>, then <m>G/N</m> is a group of order <m>[G:N]</m> under
-            <m>(aN)(bN) = abN</m>.
-          </p>
-        </statement>
-        <proof>
-          <p>
-            We must first check that the operation is well-defined,
-            i.e. independent of coset representatives.
-            Suppose <m>aN = bN</m> and <m>cN = dN</m>,
-            so <m>a = bn_1</m> and <m>c = dn_2</m> for some <m>n_1, n_2 \in N</m>.
-            Since <m>N</m> is normal, <m>n_1 d = d n_1'</m> for some <m>n_1' \in N</m>, so
-            <md>
-              acN = bn_1 d n_2 N = b d n_1' n_2 N = bdN
-            </md>.
-            The identity of <m>G/N</m> is <m>eN = N</m>,
-            and the inverse of <m>gN</m> is <m>g^{-1}N</m>;
-            associativity is inherited from <m>G</m>.
-            The order of <m>G/N</m> is the number of cosets of <m>N</m>, which is <m>[G:N]</m>.
-          </p>
-        </proof>
-      </theorem>
-
-      <p>
-        Every normal subgroup arises as a kernel:
-        the map <m>\phi : G \rightarrow G/N</m> given by <m>\phi(g) = gN</m>,
-        the <term>canonical homomorphism</term><idx><h>Homomorphism</h><h>canonical</h></idx>,
-        is a homomorphism with kernel <m>N</m>,
-        since <m>\phi(g_1 g_2) = g_1 g_2 N = (g_1 N)(g_2 N) = \phi(g_1)\phi(g_2)</m>.
-        Combined with <xref ref="groups-theorem-kernel-normal"/>,
-        this shows that normal subgroups and kernels of homomorphisms are the same thing.
-        The precise relationship between a homomorphism and the quotient by its kernel is
-        given by the following fundamental result.
-      </p>
-
-      <theorem xml:id="groups-theorem-first-isomorphism">
-        <title>First Isomorphism Theorem</title>
-        <idx>
-          <h>First Isomorphism Theorem</h>
-          <h>for groups</h>
-        </idx>
-        <statement>
-          <p>
-            Let <m>\psi : G \rightarrow H</m> be a group homomorphism with <m>K = \ker \psi</m>.
-            Then <m>G/K</m> is isomorphic to the image <m>\psi(G)</m>,
-            via the map <m>gK \mapsto \psi(g)</m>.
-          </p>
-        </statement>
-      </theorem>
-  </section>
-
   <section xml:id="groups-section-applications">
     <title>Applications to Field Theory</title>
     <p>
@@ -791,6 +639,159 @@
 
 
     </section>
+
+  <section xml:id="groups-section-homomorphisms-normal-quotients">
+    <title>Homomorphisms, Normal Subgroups and Quotients</title>
+    <p>
+      A <term>homomorphism</term><idx><h>Group</h><h>homomorphism of</h></idx>
+      between groups <m>G</m> and <m>H</m> is a map <m>\phi : G \rightarrow H</m> such that
+      <md>
+        \phi(g_1 g_2) = \phi(g_1)\phi(g_2)
+      </md>
+      for all <m>g_1, g_2 \in G</m>.
+      The <term>kernel</term><idx><h>Kernel</h><h>of a group homomorphism</h></idx>
+      of <m>\phi</m> is
+      <md>
+        \ker \phi = \{ g \in G : \phi(g) = e_H \}
+      </md>.
+      <notation>
+        <usage><m>\ker \phi</m></usage>
+        <description>kernel of <m>\phi</m></description>
+      </notation>
+    </p>
+
+    <p>
+      A subgroup <m>N \leq G</m> is <term>normal</term><idx><h>Subgroup</h><h>normal</h></idx><idx><h>Normal subgroup</h></idx>
+      in <m>G</m>, written <m>N \trianglelefteq G</m>,
+      if <m>gN = Ng</m> for every <m>g \in G</m>;
+      that is, its left and right cosets coincide.
+      For <m>g \in G</m>, the element <m>gag^{-1}</m> is the
+      <term>conjugate</term><idx><h>Conjugate</h></idx> of <m>a</m> by <m>g</m>,
+      and <m>gNg^{-1} = \{gng^{-1} : n \in N\}</m> is a conjugate of the subset <m>N</m>.
+    </p>
+
+    <theorem xml:id="groups-theorem-normal-conjugation">
+      <statement>
+        <p>
+          Let <m>N \leq G</m>.
+          The following are equivalent:
+        </p>
+        <p>
+          <ol>
+            <li><p><m>N \trianglelefteq G</m>;</p></li>
+            <li><p><m>gNg^{-1} \subset N</m> for all <m>g \in G</m>;</p></li>
+            <li><p><m>gNg^{-1} = N</m> for all <m>g \in G</m>, i.e. <m>N</m> is closed under conjugation.</p></li>
+          </ol>
+        </p>
+      </statement>
+      <proof>
+        <p>
+          (1) <m>\Rightarrow</m> (2).
+          Since <m>gN = Ng</m>, for <m>n \in N</m> there is <m>n' \in N</m> with <m>gn = n'g</m>,
+          so <m>gng^{-1} = n' \in N</m>.
+        </p>
+        <p>
+          (2) <m>\Rightarrow</m> (3).
+          Applying (2) to <m>g^{-1}</m> gives <m>g^{-1}Ng \subset N</m>,
+          i.e. <m>N \subset gNg^{-1}</m>;
+          combined with <m>gNg^{-1} \subset N</m>, this gives equality.
+        </p>
+        <p>
+          (3) <m>\Rightarrow</m> (1).
+          For <m>n \in N</m>, <m>gng^{-1} = n'</m> for some <m>n' \in N</m>,
+          so <m>gn = n'g \in Ng</m>; hence <m>gN \subset Ng</m>,
+          and symmetrically <m>Ng \subset gN</m>.
+        </p>
+      </proof>
+    </theorem>
+
+    <theorem xml:id="groups-theorem-kernel-normal">
+      <statement>
+        <p>
+          The kernel of a homomorphism <m>\phi : G \rightarrow H</m> is a normal subgroup of <m>G</m>.
+        </p>
+      </statement>
+      <proof>
+        <p>
+          Let <m>K = \ker \phi</m>.
+          By <xref ref="groups-proposition-subgroup-test"/>, <m>K \leq G</m>:
+          <m>e \in K</m>, and if <m>k_1, k_2 \in K</m> then
+          <m>\phi(k_1 k_2^{-1}) = \phi(k_1) \phi(k_2)^{-1} = e_H</m>, so <m>k_1 k_2^{-1} \in K</m>.
+          For <m>g \in G</m> and <m>k \in K</m>,
+          <md>
+            \phi(g k g^{-1}) = \phi(g) \phi(k) \phi(g)^{-1} = \phi(g) e_H \phi(g)^{-1} = e_H
+          </md>,
+          so <m>gkg^{-1} \in K</m>.
+          Thus <m>gKg^{-1} \subset K</m> for every <m>g \in G</m>,
+          and <m>K</m> is normal by <xref ref="groups-theorem-normal-conjugation"/>.
+        </p>
+      </proof>
+    </theorem>
+
+    <p>
+      If <m>N \trianglelefteq G</m>, the cosets of <m>N</m> form a group under
+        <m>(aN)(bN) = abN</m>,
+        the <term>quotient group</term><idx><h>Group</h><h>quotient</h></idx>
+        <m>G/N</m>.
+        <notation>
+          <usage><m>G/N</m></usage>
+          <description>quotient group of <m>G</m> by <m>N</m></description>
+        </notation>
+      </p>
+
+      <theorem xml:id="groups-theorem-quotient-group">
+        <statement>
+          <p>
+            If <m>N \trianglelefteq G</m>, then <m>G/N</m> is a group of order <m>[G:N]</m> under
+            <m>(aN)(bN) = abN</m>.
+          </p>
+        </statement>
+        <proof>
+          <p>
+            We must first check that the operation is well-defined,
+            i.e. independent of coset representatives.
+            Suppose <m>aN = bN</m> and <m>cN = dN</m>,
+            so <m>a = bn_1</m> and <m>c = dn_2</m> for some <m>n_1, n_2 \in N</m>.
+            Since <m>N</m> is normal, <m>n_1 d = d n_1'</m> for some <m>n_1' \in N</m>, so
+            <md>
+              acN = bn_1 d n_2 N = b d n_1' n_2 N = bdN
+            </md>.
+            The identity of <m>G/N</m> is <m>eN = N</m>,
+            and the inverse of <m>gN</m> is <m>g^{-1}N</m>;
+            associativity is inherited from <m>G</m>.
+            The order of <m>G/N</m> is the number of cosets of <m>N</m>, which is <m>[G:N]</m>.
+          </p>
+        </proof>
+      </theorem>
+
+      <p>
+        Every normal subgroup arises as a kernel:
+        the map <m>\phi : G \rightarrow G/N</m> given by <m>\phi(g) = gN</m>,
+        the <term>canonical homomorphism</term><idx><h>Homomorphism</h><h>canonical</h></idx>,
+        is a homomorphism with kernel <m>N</m>,
+        since <m>\phi(g_1 g_2) = g_1 g_2 N = (g_1 N)(g_2 N) = \phi(g_1)\phi(g_2)</m>.
+        Combined with <xref ref="groups-theorem-kernel-normal"/>,
+        this shows that normal subgroups and kernels of homomorphisms are the same thing.
+        The precise relationship between a homomorphism and the quotient by its kernel is
+        given by the following fundamental result.
+      </p>
+
+      <theorem xml:id="groups-theorem-first-isomorphism">
+        <title>First Isomorphism Theorem</title>
+        <idx>
+          <h>First Isomorphism Theorem</h>
+          <h>for groups</h>
+        </idx>
+        <statement>
+          <p>
+            Let <m>\psi : G \rightarrow H</m> be a group homomorphism with <m>K = \ker \psi</m>.
+            Then <m>G/K</m> is isomorphic to the image <m>\psi(G)</m>,
+            via the map <m>gK \mapsto \psi(g)</m>.
+          </p>
+        </statement>
+      </theorem>
+  </section>
+
 
 
   
