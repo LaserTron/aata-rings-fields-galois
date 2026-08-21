@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Builds a fresh copy of the web ("HTML") edition and packages it as
-# aata-web.zip at the repository root, ready to upload and extract via
-# a cPanel File Manager (or any other static host).
+# output/aata-web.zip, ready to upload and extract via a cPanel File
+# Manager (or any other static host).
 #
 # output/web is removed and rebuilt from scratch first: pretext's build
 # is incremental and never deletes stale output for removed source
@@ -25,7 +25,7 @@ find output/web -name '._*' -delete
 # where the site's CSS and JS live.
 touch output/web/.nojekyll
 
-rm -f aata-web.zip
-(cd output/web && zip -rq ../../aata-web.zip .)
+rm -f output/aata-web.zip
+(cd output/web && zip -rq ../aata-web.zip .)
 
-echo "Wrote aata-web.zip ($(du -h aata-web.zip | cut -f1))"
+echo "Wrote output/aata-web.zip ($(du -h output/aata-web.zip | cut -f1))"

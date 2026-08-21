@@ -147,7 +147,7 @@ scripts/build-web-zip.sh
 
 Runs `scripts/build-web.sh` for a clean rebuild of `output/web`, strips any macOS
 `.DS_Store`/`._*` junk, adds an empty `.nojekyll` file, and zips the result to
-`aata-web.zip` at the repository root. Upload that zip via a cPanel File Manager (or
+`output/aata-web.zip`. Upload that zip via a cPanel File Manager (or
 similar) and extract it in place.
 
 The `.nojekyll` file is only needed if this same zip is ever deployed to a Jekyll-based host

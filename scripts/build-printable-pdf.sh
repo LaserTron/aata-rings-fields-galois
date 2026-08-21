@@ -9,4 +9,4 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 .venv/bin/pretext build print-compact
-scripts/make-printable-pdf.sh
+scripts/make-printable-pdf.sh "$@"

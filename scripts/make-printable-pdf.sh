@@ -20,9 +20,29 @@ if [ ! -f "$SOURCE_PDF" ]; then
   exit 1
 fi
 
+# Paper size can be passed as the first argument (e.g. from
+# build-printable-pdf.sh); otherwise prompt interactively, falling back
+# to letter when stdin isn't a terminal (e.g. non-interactive CI runs).
+PAPER="${1:-}"
+if [ -z "$PAPER" ]; then
+  if [ -t 0 ]; then
+    read -r -p "Paper size for the printable PDF [letter/a4] (default: letter): " PAPER
+  fi
+  PAPER="${PAPER:-letter}"
+fi
+
+case "$PAPER" in
+  letter|a4) ;;
+  *)
+    echo "Unknown paper size: '$PAPER' (expected 'letter' or 'a4')" >&2
+    exit 1
+    ;;
+esac
+
 pdfjam \
   --nup 2x1 \
   --landscape \
+  --paper "$PAPER" \
   --outfile "$OUTPUT_PDF" \
   "$SOURCE_PDF" 2-
 
