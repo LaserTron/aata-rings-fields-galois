@@ -132,12 +132,17 @@ isn't already built, or if you just want the one command:
 scripts/make-printable-pdf.sh
 ```
 
-`make-printable-pdf.sh` runs `pdfjam --nup 2x1 --landscape` over
-`output/print-compact/aata.pdf`, placing two consecutive pages side by side per landscape
-sheet in normal reading order (no booklet/signature reordering), skipping the redundant
-half-title page. Bound along the long edge, opening the finished book flat shows a spread
-of two sheet-sides at once — four original pages in one view. Output:
+`make-printable-pdf.sh` drops the redundant half-title page, pads a wider margin onto
+each page's outer edge (vs. a tighter gap between the two panels) based on its physical
+position in the file, then runs `pdfjam --nup 2x1 --landscape` to place two consecutive
+pages side by side per landscape sheet in normal reading order (no booklet/signature
+reordering). Bound along the long edge, opening the finished book flat shows a spread of
+two sheet-sides at once — four original pages in one view. Output:
 `output/print-compact/aata-printable.pdf`.
+
+`build-printable-pdf.sh` also cuts `output/print-compact/aata-printable-test.pdf`, just
+the first 3 double-sided sheets (6 pages), for checking printer settings — duplex
+alignment, margins, paper size — before committing to the full print job.
 
 ### Packaging the web edition for upload (e.g. to cPanel)
 
