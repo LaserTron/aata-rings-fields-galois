@@ -18,10 +18,28 @@
     <footnotes level="2"/>
   </numbering>
 
-  <latex print="no" sides="one" font-size="12">
+  <latex print="no" sides="one" font-size="14">
     <asymptote links="no"/>
     <page>
-      <geometry>margin=0.5in</geometry>
+      <!-- Plain, uniform, single-sided geometry only, no "twoside"     -->
+      <!-- geometry key here. That was tried to get mirrored left/right -->
+      <!-- margins directly out of LaTeX, but geometry's "twoside" key  -->
+      <!-- flips the real, global @twoside switch, which re-enables    -->
+      <!-- cleardoublepage's page-forcing behavior (invoked internally -->
+      <!-- by frontmatter/mainmatter/backmatter) with no clean way     -->
+      <!-- to fully suppress it: "add-blanks" reinserts physical blank -->
+      <!-- pages, and "skip-pages" desyncs LaTeX's page counter from   -->
+      <!-- physical page position, which corrupted the geometry-chosen -->
+      <!-- margin on whichever pages fell after a skip.                -->
+      <!--                                                             -->
+      <!-- The asymmetric outer/inner margins for the 2-up imposition  -->
+      <!-- are now applied afterwards, directly on the compiled PDF,   -->
+      <!-- by scripts/make-printable-pdf.sh, based on each page's      -->
+      <!-- actual physical position, which is what pdfjam's pairing    -->
+      <!-- also uses, so the two can never fall out of sync. This      -->
+      <!-- uniform margin is the "inner" (gap-side) value; the script  -->
+      <!-- pads extra margin onto the outer edge of each page.         -->
+      <geometry>top=0.5in,bottom=0.5in,left=0.2in,right=0.2in</geometry>
     </page>
   </latex>
 

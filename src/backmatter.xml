@@ -15,6 +15,7 @@
     <xi:include href="./sets.xml" />
     <xi:include href="./integers.xml" />
     <xi:include href="./gfdl.xml" />
+    <xi:include href="./history.xml" />
     <xi:include href="./hints.xml" />
     <xi:include href="./notation.xml" />
     <xi:include href="./index.xml" />

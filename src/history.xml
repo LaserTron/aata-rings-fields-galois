@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- This file is part of the book                    -->
+<!--                                                  -->
+<!-- Abstract Algebra: Theory and Applications        -->
+<!--                                                  -->
+<!-- Text: Copyright (C) 1997-2026  Thomas W. Judson  -->
+<!-- Sage: Copyright (C) 2010-2026  Robert A. Beezer  -->
+<!-- See the file COPYING for copying conditions.     -->
+<!-- This file is part of the book                    -->
+<!--                                                  -->
+<!-- See the file COPYING for copying conditions.     -->
+<appendix xml:id="appendix-history">
+  <title>History</title>
+  <p>
+    This section exists to satisfy Section 4(J) of the GNU Free
+    Documentation License (see the appendix entitled
+    <q>GNU Free Documentation License</q>), which requires a Modified
+    Version to record the title, year, authors, and publisher of the
+    Document it was based on, together with the same information for
+    the Modified Version itself. A full account of the changes made
+    appears in the Colophon.
+  </p>
+  <ul>
+    <li>
+      <p>
+        <em>Abstract Algebra: Theory and Applications</em>, Annual
+        Edition 2026, by Thomas W. Judson, self-published at
+        <url href="https://judsonbooks.org/aata/" visual="judsonbooks.org/aata/"/>.
+      </p>
+    </li>
+    <li>
+      <p>
+        <em>Abstract Algebra: The MATH 4043 edition</em>, 2026,
+        modifications by Nicholas Touikan, with the assistance of
+        Claude, Anthropic's AI model, published by Nicholas Touikan,
+        for MATH 4043.
+      </p>
+    </li>
+  </ul>
+</appendix>
