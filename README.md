@@ -159,3 +159,16 @@ The `.nojekyll` file is only needed if this same zip is ever deployed to a Jekyl
 (e.g. GitHub Pages instead of `pretext deploy`) — harmless for cPanel, but Jekyll silently
 drops any directory starting with `_`, which is where the site's CSS and JS live
 (`output/web/_static/`).
+
+### EPUB edition
+
+```bash
+scripts/build-epub.sh
+```
+
+Output: `output/epub/aata.epub`. As of pretext 2.44.0, this build prints a
+`PTX:BUG: an element ("bibinfo") does not know its level` message and exits nonzero on
+every EPUB build, even when a complete, valid EPUB is produced — this traces to a gap in
+PreTeXt's own core XSL level-lookup table (`bibinfo` is front-matter metadata that was
+never given a level mapping there), not to anything in this book's content. The script
+checks for the actual output file rather than trusting pretext's exit code.

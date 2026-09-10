@@ -12,5 +12,6 @@
     <target name="print" format="pdf" pdf-method="xelatex" source="aata.xml" publication="publication/publication.ptx" xsl="print-frontmatter-fix.xsl"/>
     <target name="print-latex" format="latex" source="aata.xml" publication="publication/publication.ptx" xsl="print-frontmatter-fix.xsl"/>
     <target name="print-compact" format="pdf" pdf-method="xelatex" source="aata.xml" publication="publication/publication-printable.ptx" xsl="print-frontmatter-fix.xsl"/>
+    <target name="epub" format="epub" source="aata.xml" publication="publication/publication.ptx"/>
   </targets>
 </project>
